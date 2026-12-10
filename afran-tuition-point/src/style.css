@@ -538,50 +538,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--
 
 /* Refined mobile art direction: understated, editorial and human */
 @media(max-width:600px){
-  :root{
-    --bg:#050b13;
-    --bg-soft:#0a1420;
-    --panel:#0b1724;
-    --panel-2:#101f2d;
-    --ink:#edf2f6;
-    --muted:#a4b0bc;
-    --line:rgba(166,190,211,.17);
-    --accent:#91b7d2;
-    --accent-2:#6f9ab9;
-    --accent-soft:rgba(145,183,210,.09);
-    --button:#88abc5;
-    --button-ink:#07121c;
-    --header-bg:rgba(5,11,19,.97);
-    --footer-bg:#08121e;
-    --surface-muted:#0b1724;
-    --surface-gradient:#0b1724;
-    --ambient-one:rgba(30,75,111,.09);
-    --ambient-two:rgba(25,61,91,.06);
-    --shadow:0 12px 34px rgba(0,0,0,.18);
-  }
-  [data-theme=light]{
-    --bg:#f6f7f8;
-    --bg-soft:#edf1f4;
-    --panel:#fff;
-    --panel-2:#f0f4f7;
-    --ink:#172331;
-    --muted:#687786;
-    --line:#dce3e9;
-    --accent:#456f8d;
-    --accent-2:#315c7b;
-    --accent-soft:rgba(69,111,141,.08);
-    --button:#456f8d;
-    --button-ink:#fff;
-    --header-bg:rgba(250,251,252,.97);
-    --footer-bg:#edf1f4;
-    --surface-muted:#f0f3f6;
-    --surface-gradient:#fff;
-    --ambient-one:rgba(79,123,158,.045);
-    --ambient-two:rgba(79,123,158,.025);
-    --shadow:0 10px 28px rgba(30,52,70,.07);
-  }
-
-  body{
+body{
     font-family:'DM Sans','Plus Jakarta Sans',Arial,sans-serif;
     font-size:14px;
     line-height:1.72;
@@ -1022,130 +979,188 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--
   .site-footer{padding-left:17px;padding-right:17px}
 }
 
-
-/* Mobile blue refinement: richer navy and confident blue accents, without neon overload */
 @media(max-width:600px){
-  :root{
-    --bg:#040b16;
-    --bg-soft:#08182a;
-    --panel:#0a1b30;
-    --panel-2:#102945;
-    --ink:#f1f6fb;
-    --muted:#a9bdd1;
-    --line:rgba(72,145,211,.24);
-    --accent:#55b4f4;
-    --accent-2:#247fca;
-    --accent-soft:rgba(48,151,226,.14);
-    --button:#268bd5;
-    --button-ink:#f8fbff;
-    --header-bg:rgba(4,11,22,.97);
-    --footer-bg:#08182a;
-    --surface-muted:#0a1b30;
-    --surface-gradient:linear-gradient(145deg,#0a1b30 0%,#0d2540 100%);
-    --ambient-one:rgba(18,112,202,.20);
-    --ambient-two:rgba(9,76,150,.14);
-    --shadow:0 14px 38px rgba(0,14,32,.28);
-  }
-  [data-theme=light]{
-    --bg:#f2f7fc;
-    --bg-soft:#e7f0f9;
-    --panel:#ffffff;
-    --panel-2:#e9f3fc;
-    --ink:#14283d;
-    --muted:#5d7389;
-    --line:rgba(34,105,164,.19);
-    --accent:#197fbd;
-    --accent-2:#125f9c;
-    --accent-soft:rgba(25,127,189,.10);
-    --button:#176fae;
-    --button-ink:#ffffff;
-    --header-bg:rgba(248,251,255,.97);
-    --footer-bg:#e5eff9;
-    --surface-muted:#eaf3fb;
-    --surface-gradient:linear-gradient(145deg,#ffffff 0%,#edf5fc 100%);
-    --ambient-one:rgba(34,130,202,.11);
-    --ambient-two:rgba(26,101,177,.07);
-    --shadow:0 12px 30px rgba(24,75,120,.09);
-  }
-
-  body:before{
-    background:
-      radial-gradient(ellipse at 86% 4%,var(--ambient-one),transparent 44%),
-      radial-gradient(ellipse at 4% 45%,var(--ambient-two),transparent 42%);
-    opacity:1;
-  }
-  .brand-mark{color:var(--accent)}
-  .brand-mark svg{filter:drop-shadow(0 0 5px rgba(51,156,230,.16))}
-  .brand-wordmark strong{color:var(--accent)}
-  .brand-wordmark:after{
-    width:48%;
-    background:linear-gradient(90deg,var(--accent-2),var(--accent));
-    opacity:.9;
-  }
-  .mobile-menu-toggle span{background:var(--accent)}
-  .site-header nav.mobile-nav .mobile-admin-link{
-    border-color:rgba(64,157,222,.42);
-    color:var(--accent);
-    background:var(--accent-soft);
-  }
-
-  .eyebrow-line{
-    width:28px;
-    height:2px;
-    background:var(--accent);
-  }
-  .hero h1 strong{color:var(--accent)}
-  .hero-teacher{border-left-color:var(--accent)}
-  .hero-actions .btn{
-    background:var(--button);
-    border-color:var(--button);
-    color:var(--button-ink);
-  }
-  .hero-actions .outline{
-    border-color:rgba(69,160,224,.48);
-    color:var(--accent);
-    background:rgba(23,105,171,.07);
-  }
-  .availability-note .pulse-dot{
-    background:var(--accent);
-    box-shadow:0 0 0 4px rgba(47,151,224,.12);
-  }
-  .hero-portrait{
-    border:1px solid rgba(64,151,214,.30);
-    box-shadow:0 16px 38px rgba(0,24,52,.26);
-  }
-  .hero-portrait img{filter:saturate(1.06) contrast(1.015)}
-  .hero-portrait figcaption span{color:var(--accent)}
-
-  .section-number{
-    border-left-color:var(--accent);
-    color:var(--accent);
-  }
-  .section-eyebrow,.subject-kicker{color:var(--accent)}
-  .section-heading h2 em{color:var(--accent)}
-  .achievement-no{color:var(--accent)}
-  .current-tag{color:var(--accent)}
-  .class-icon{color:var(--accent)}
-  .class-card:active{background:var(--accent-soft)}
-  .contact-icon{color:var(--accent)}
-  .contact-arrow{color:var(--accent)}
-  .contact-copy small{color:var(--accent)}
-  .site-footer .brand-mark{color:var(--accent)}
-  .site-footer .brand-wordmark strong{color:var(--accent)}
-  .site-footer>a{color:var(--accent)}
-
-  .admin aside button.selected{
-    background:var(--accent-soft);
-    color:var(--accent);
-  }
-  .salary-progress{color:var(--accent)}
-  .salary-month.paid{
-    border-color:rgba(40,151,112,.45);
-    background:rgba(40,151,112,.10);
-  }
-  .salary-month.unpaid{border-color:var(--line)}
-  .login{border-color:var(--line)}
+  .hero-portrait img{filter:none}
 }
-@media(max-width:380px){
-  .hero-portrait{border-color:rgba(64,151,214,.28)}
+
+
+/* Tuition operations: targets, time tracking and income reporting */
+.student-toolbar{align-items:center}
+.target-input{width:88px;min-width:74px;padding:8px 9px}
+.progress-track{width:100px;max-width:100%;height:5px;margin-top:5px;border-radius:10px;background:var(--line);overflow:hidden}
+.progress-track span{display:block;height:100%;border-radius:10px;background:var(--accent)}
+.completion-badge{display:inline-flex;padding:5px 8px;border:1px solid rgba(35,160,116,.35);border-radius:5px;color:#249a73;background:rgba(35,160,116,.08);font-size:10px;font-weight:800;white-space:nowrap}
+.danger-text{color:#e47b82!important}
+.danger-text:hover{color:#ff9aa1!important}
+
+.hours-toolbar{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:20px 0}
+.hours-toolbar label{width:min(190px,100%)}
+.segmented-hours{display:flex;gap:5px;flex-wrap:wrap}
+.segmented-hours button{padding:9px 13px;font-size:11px}
+.hours-chart-panel,.income-panel{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:11px;background:var(--surface-gradient);min-width:0}
+.chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.chart-heading h2{margin:0 0 4px;font-size:22px}
+.chart-heading p{margin:0;color:var(--muted);font-size:11px}
+.chart-heading>strong{color:var(--accent);font-size:18px;white-space:nowrap}
+.hours-chart,.income-chart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(42px,1fr);align-items:end;gap:10px;min-width:0;overflow-x:auto;padding:14px 2px 3px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.hours-chart{min-height:205px}
+.income-chart{min-height:190px}
+.hours-bar-wrap,.income-bar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;min-width:0;height:180px}
+.hours-bar-value,.income-bar-value{font-size:9px;color:var(--muted);white-space:nowrap;min-height:13px}
+.hours-bar-track,.income-bar-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:130px;min-width:18px}
+.hours-bar,.income-bar{display:block;width:min(30px,72%);min-height:0;border-radius:5px 5px 1px 1px;background:linear-gradient(180deg,var(--accent),var(--accent-2));transition:height .25s ease}
+.income-bar{width:min(25px,68%);background:linear-gradient(180deg,#36b88d,#16896c)}
+.hours-bar-wrap small,.income-bar-wrap small{font-size:9px;color:var(--muted);white-space:nowrap}
+.section-intro{max-width:720px}
+.income-panel .chart-heading>strong{color:#2aa47c}
+
+@media(max-width:900px){
+  .hours-chart-panel,.income-panel{padding:16px}
+  .hours-chart,.income-chart{grid-auto-columns:minmax(48px,1fr)}
 }
+@media(max-width:600px){
+  .student-toolbar{align-items:stretch}
+  .student-toolbar input,.student-toolbar select{width:100%}
+  .target-input{width:75px;min-width:68px;font-size:13px}
+  .progress-track{width:78px}
+  .hours-toolbar{align-items:stretch;gap:10px}
+  .hours-toolbar label{width:100%}
+  .segmented-hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .segmented-hours button{padding:9px 5px;font-size:10px}
+  .hours-chart-panel,.income-panel{padding:14px 12px;border-radius:7px}
+  .chart-heading h2{font-size:19px}
+  .chart-heading>strong{font-size:15px}
+  .hours-chart,.income-chart{grid-auto-columns:48px;gap:7px;min-height:185px}
+  .hours-bar-wrap,.income-bar-wrap{height:165px}
+  .hours-bar-track,.income-bar-track{height:118px}
+  .hours-bar,.income-bar{width:24px}
+  .hours-bar-value,.income-bar-value{font-size:8px}
+}
+
+
+/* Monthly tuition completion, cycle reset and salary due notice */
+.monthly-progress-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.monthly-progress-heading h2{margin:0 0 7px}
+.monthly-progress-heading>label{width:min(190px,100%);flex:0 0 auto}
+.date-format-hint{display:block;color:var(--muted);font-size:10px;letter-spacing:.04em}
+.attendance-student-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.attendance-student-name small{font-size:10px;color:var(--muted)}
+.progress-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.reset-cycle-button{color:var(--accent)!important;white-space:nowrap}
+.salary-alert-panel{margin:18px 0 22px;padding:18px;border:1px solid rgba(219,157,58,.42);border-left:4px solid #d69a36;border-radius:10px;background:linear-gradient(145deg,rgba(214,154,54,.10),var(--panel))}
+.salary-alert-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:13px}
+.salary-alert-icon{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:rgba(214,154,54,.16);color:#d69a36;font-weight:900}
+.salary-alert-heading h2{margin:0 0 5px;font-size:20px}
+.salary-alert-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.salary-alert-list{display:grid;gap:8px}
+.salary-alert-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.salary-alert-row>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.salary-alert-row strong{font-size:13px}
+.salary-alert-row span{font-size:11px;color:var(--muted)}
+.salary-alert-row small{font-size:10px;color:var(--accent)}
+.salary-alert-row button{flex:0 0 auto;padding:9px 12px;font-size:10px}
+
+@media(max-width:600px){
+  .monthly-progress-heading{align-items:stretch;flex-direction:column;gap:12px}
+  .monthly-progress-heading>label{width:100%}
+  .attendance-toolbar{align-items:flex-start;gap:9px}
+  .attendance-toolbar>label{width:100%}
+  .attendance-toolbar>button{flex:1;padding:10px 8px;font-size:10px}
+  .attendance-student-name small{font-size:9px}
+  .progress-actions{align-items:flex-start;flex-direction:column}
+  .progress-actions button{padding:6px 4px;font-size:10px}
+  .salary-alert-panel{padding:13px 12px;border-radius:7px}
+  .salary-alert-heading h2{font-size:17px}
+  .salary-alert-heading p{font-size:11px}
+  .salary-alert-row{align-items:flex-start;flex-direction:column}
+  .salary-alert-row button{width:100%}
+}
+
+
+/* Admin overview: current students grouped by class and subject */
+.overview-current-count{margin:12px 0 30px;padding:24px 26px;border:1px solid var(--line);border-radius:13px;background:var(--surface-gradient)}
+.overview-current-count>div{display:flex;flex-direction:column;gap:4px}
+.overview-current-count small{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.overview-current-count strong{font-size:42px;line-height:1.05;color:var(--accent);font-weight:800}
+.overview-current-count span{font-size:12px;color:var(--muted)}
+.overview-group-section{margin:26px 0 32px}
+.overview-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.overview-section-heading h2{margin:0;font-size:22px}
+.overview-section-heading>span{font-size:11px;color:var(--muted)}
+.overview-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.overview-group-card{min-width:0;padding:16px 18px;border:1px solid var(--line);border-radius:11px;background:var(--surface-gradient)}
+.overview-group-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.overview-group-card-head h3{margin:0;font-size:15px}
+.overview-group-card-head span{display:grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800}
+.overview-group-card ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.overview-group-card li{font-size:12px;color:var(--ink);padding-left:13px;position:relative}
+.overview-group-card li:before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* Attendance: one clear checkmark with its saved date and time */
+.attendance-tick-list{display:grid;gap:0;margin:14px 0 25px;border-top:1px solid var(--line)}
+.attendance-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.attendance-student-name{display:flex;flex-direction:column;gap:4px;min-width:0}
+.attendance-student-name strong{font-size:14px}
+.attendance-student-name small{font-size:10px;color:var(--muted)}
+.attendance-tick-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:0 0 120px}
+.attendance-tick{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.attendance-tick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.attendance-tick-visual{display:grid;place-items:center;width:31px;height:31px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:transparent;font-size:19px;font-weight:900;line-height:1;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.attendance-tick input:checked+.attendance-tick-visual{background:var(--accent);border-color:var(--accent);color:#fff}
+.attendance-tick input:focus-visible+.attendance-tick-visual{outline:3px solid var(--accent-soft);outline-offset:3px}
+.attendance-tick input:disabled+.attendance-tick-visual{opacity:.55;cursor:wait}
+.attendance-marked-at{font-size:9px;line-height:1.35;text-align:center;color:var(--accent);white-space:nowrap}
+
+/* Admin Personal Files — private library */
+.personal-files-upload{padding:21px;border:1px solid var(--line);border-radius:12px;background:var(--surface-gradient);display:grid;gap:13px;margin:12px 0 26px}
+.personal-files-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.personal-files-heading h2{margin:0 0 5px;font-size:21px}
+.personal-files-heading p{margin:0;color:var(--muted);font-size:11px}
+.personal-files-lock{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:20px}
+.personal-files-upload label{display:grid;gap:6px;font-size:11px;color:var(--muted);font-weight:700}
+.personal-files-upload input[type=text],.personal-files-upload input[type=file]{width:100%;min-width:0}
+.personal-files-upload input[type=file]{padding:11px;border:1px dashed var(--line);border-radius:8px;background:var(--panel);color:var(--muted)}
+.personal-files-upload-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.personal-files-upload-actions small,.selected-file-note{font-size:10px;color:var(--muted);margin:0}
+.personal-file-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.personal-file-row{display:flex;align-items:center;gap:13px;padding:14px 5px;border-bottom:1px solid var(--line);min-width:0}
+.personal-file-icon-mark{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:20px}
+.personal-file-details{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.personal-file-details strong{font-size:13px;overflow-wrap:anywhere}
+.personal-file-details small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.personal-file-details span{font-size:9px;color:var(--muted)}
+.personal-file-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.personal-file-actions button{font-size:10px;padding:7px 8px}
+
+/* Credit below the public website footer */
+.developer-credit{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:15px 18px 19px;background:var(--footer-bg);border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.04em}
+.developer-credit strong{font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:800}
+.developer-credit-mark{font-size:14px;color:var(--accent)}
+
+@media(max-width:900px){
+ .overview-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .overview-current-count{padding:19px 18px;margin:9px 0 24px;border-radius:8px}
+ .overview-current-count strong{font-size:36px}
+ .overview-section-heading h2{font-size:19px}
+ .overview-group-grid{grid-template-columns:1fr;gap:8px}
+ .overview-group-card{padding:14px;border-radius:7px}
+ .attendance-row{flex-direction:row;align-items:center;gap:10px;padding:12px 2px}
+ .attendance-tick-wrap{flex-basis:94px}
+ .attendance-tick-visual{width:30px;height:30px;border-radius:7px}
+ .attendance-marked-at{font-size:8px;white-space:normal;max-width:100px}
+ .attendance-toolbar{display:flex;flex-wrap:wrap}
+ .attendance-toolbar>label{width:100%}
+ .attendance-toolbar>button{flex:1}
+ .personal-files-upload{padding:15px;border-radius:8px}
+ .personal-file-row{align-items:flex-start;flex-wrap:wrap;padding:12px 2px}
+ .personal-file-details{flex-basis:calc(100% - 55px)}
+ .personal-file-actions{width:100%;padding-left:52px}
+ .personal-file-actions button{padding:8px 10px}
+ .developer-credit{gap:6px;padding:13px 15px 17px;font-size:9px}
+ .developer-credit strong{font-size:11px}
+}
+
+.attendance-tick{position:relative}
+.attendance-tick input{inset:0;width:100%;height:100%}
