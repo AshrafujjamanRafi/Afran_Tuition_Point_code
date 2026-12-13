@@ -109,14 +109,14 @@ Object.assign(words,{
 ,
 
   'Reset Entire Website':'সম্পূর্ণ ওয়েবসাইট রিসেট',
-  'This clears all operational records and uploaded Personal Files. Your admin account, password, website design, branding and Teaching Resources will remain.':'এতে সব কার্যক্রমের তথ্য ও আপলোড করা Personal Files মুছে যাবে। Admin Account, Password, Website Design, Branding ও Teaching Resources থাকবে।',
+  'This clears all student, attendance, schedule, salary and history records. Your admin account, password, website design, branding, Teaching Resources and uploaded Personal Files will remain.':'এতে শিক্ষার্থী, উপস্থিতি, সময়সূচি, Salary Tracker, Income Adjustments ও History মুছে যাবে। Admin Account, Password, Website Design, Teaching Resources ও আপলোড করা Personal Files থাকবে।',
   'Will be cleared':'যা মুছে যাবে','Will remain':'যা থাকবে',
-  'Students, Attendance, Schedules, Teaching Hours, Salary Tracker, Income Adjustments, Personal Files, History and Audit Logs.':'শিক্ষার্থী, উপস্থিতি, সময়সূচি, পাঠদানের সময়, Salary Tracker, আয়ের সংশোধন, Personal Files, History ও Audit Logs।',
-  'Admin login, password, website design, branding, contact details and Teaching Resources.':'Admin Login, Password, Website Design, Branding, যোগাযোগের তথ্য ও Teaching Resources।',
+  'Students, Attendance, Schedules, Teaching Hours, Salary Tracker, Income Adjustments, History and Audit Logs.':'শিক্ষার্থী, উপস্থিতি, সময়সূচি, পাঠদানের সময়, Salary Tracker, আয়ের সংশোধন, History ও Audit Logs।',
+  'Admin login, password, website design, branding, contact details, Teaching Resources and uploaded Personal Files.':'Admin Login, Password, Website Design, Branding, যোগাযোগের তথ্য, Teaching Resources ও আপলোড করা Personal Files।',
   'Current admin password':'বর্তমান Admin Password','Enter your current admin password':'বর্তমান Admin Password লিখুন',
   'Type RESET ALL to confirm':'নিশ্চিত করতে RESET ALL লিখুন',
   'This action cannot be undone. The reset requires your current admin password and a fresh confirmation.':'এই কাজ আর Undo করা যাবে না। Reset করতে বর্তমান Admin Password ও নতুন করে Confirmation লাগবে।',
-  'Final confirmation: permanently reset all website records and uploaded Personal Files? Your admin account and website design will remain.':'সব Website Record ও আপলোড করা Personal Files স্থায়ীভাবে মুছতে চান? Admin Account ও Website Design থাকবে।',
+  'Final confirmation: clear all student, attendance, schedule, salary and history data? Admin account, website design, Teaching Resources and uploaded Personal Files will remain.':'সব Student, Attendance, Schedule, Salary ও History Data মুছতে চান? Admin Account, Teaching Resources ও Personal Files থাকবে।',
   'Enter your current admin password.':'বর্তমান Admin Password লিখুন।',
   'Type RESET ALL exactly to confirm.':'নিশ্চিত করতে হুবহু RESET ALL লিখুন।',
   'Your admin session could not be verified. Please log in again.':'Admin Session যাচাই করা যায়নি। আবার Login করুন।',
@@ -447,10 +447,10 @@ async function resetEntireWebsite(){
  if(!db||busy)return;
  if(!resetPassword){setMsg('Enter your current admin password.');return}
  if(resetPhrase!=='RESET ALL'){setMsg('Type RESET ALL exactly to confirm.');return}
- if(!window.confirm(t('Final confirmation: permanently reset all website records and uploaded Personal Files? Your admin account and website design will remain.')))return;
+ if(!window.confirm(t('Final confirmation: clear all student, attendance, schedule, salary and history data? Admin account, website design, Teaching Resources and uploaded Personal Files will remain.')))return;
  setBusy(true);setMsg('');
  try{
-  // Require a fresh password authentication for the current admin.
+  // Verify the current admin password again immediately before the reset.
   const current=await db.auth.getUser();
   if(current.error||!current.data.user)throw new Error('Your admin session could not be verified. Please log in again.');
   const email=current.data.user.email;
@@ -459,32 +459,11 @@ async function resetEntireWebsite(){
   if(reauth.error||!reauth.data.user)throw new Error('Admin password is incorrect. Nothing was reset.');
   if(reauth.data.user.id!==current.data.user.id)throw new Error('Password verification returned a different account. Reset cancelled.');
 
-  // Personal Files are stored as objects in a private Storage bucket.
-  // List recursively first, then remove in small batches before clearing metadata.
-  const bucket=db.storage.from('admin-personal-files');
-  const storagePaths:string[]=[];
-  const collectStorageFiles=async(prefix:string):Promise<void>=>{
-   for(let offset=0;;offset+=100){
-    const listed=await bucket.list(prefix,{limit:100,offset,sortBy:{column:'name',order:'asc'}});
-    if(listed.error)throw new Error(`Could not list Personal Files: ${listed.error.message}`);
-    const items=listed.data||[];
-    for(const item of items){
-     const path=prefix?`${prefix}/${item.name}`:item.name;
-     const storageItem=item as unknown as Row;
-     if(!storageItem.id)await collectStorageFiles(path);
-     else storagePaths.push(path);
-    }
-    if(items.length<100)break;
-   }
-  };
-  await collectStorageFiles('');
-  for(let i=0;i<storagePaths.length;i+=100){
-   const removed=await bucket.remove(storagePaths.slice(i,i+100));
-   if(removed.error)throw new Error(`Could not remove uploaded Personal Files: ${removed.error.message}. Website records have not been reset.`);
-  }
-
+  // The database reset clears all salary/payment data and student records.
+  // Personal Files and their private Storage objects are intentionally preserved.
   const reset=await db.rpc('reset_all_website_data',{p_confirmation:resetPhrase});
   if(reset.error)throw new Error(reset.error.message||'The database reset failed.');
+  const counts=(reset.data||{}) as Row;
   setResetPassword('');setResetPhrase('');
   setSelected([]);setMarks({});setTargetDrafts({});setEditor(null);setDetail(null);
   setPreviewFile(null);setPreviewUrl('');setPreviewText('');setPreviewError('');
@@ -493,7 +472,7 @@ async function resetEntireWebsite(){
   setPage('Overview');
   setBusy(false);
   await load();
-  setMsg('Website reset completed. Admin account, website design and Teaching Resources remain.');
+  setMsg(`Reset completed: ${Number(counts.students_deleted||0)} students, ${Number(counts.salary_records_deleted||0)} salary records and ${Number(counts.income_adjustments_deleted||0)} income adjustments cleared. ${Number(counts.personal_files_preserved||0)} Personal Files preserved.`);
  }catch(error){
   setMsg(error instanceof Error?error.message:String(error));
   setBusy(false);
@@ -803,10 +782,10 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
 {page==='Settings'&&<>
  <form className="settings-password-form" onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const r=await db!.auth.updateUser({password:String(f.get('password'))});setMsg(r.error?r.error.message:'Saved')}}><h2>{t('Change password')}</h2><label>{t('New password')}<input type="password" name="password" minLength={10} required autoComplete="new-password"/></label><button>{t('Save')}</button></form>
  <section className="danger-zone">
-  <div className="danger-zone-heading"><span className="danger-zone-icon">!</span><div><h2>{t('Reset Entire Website')}</h2><p>{t('This clears all operational records and uploaded Personal Files. Your admin account, password, website design, branding and Teaching Resources will remain.')}</p></div></div>
+  <div className="danger-zone-heading"><span className="danger-zone-icon">!</span><div><h2>{t('Reset Entire Website')}</h2><p>{t('This clears all student, attendance, schedule, salary and history records. Your admin account, password, website design, branding, Teaching Resources and uploaded Personal Files will remain.')}</p></div></div>
   <div className="danger-zone-list">
-   <span>{t('Will be cleared')}: {t('Students, Attendance, Schedules, Teaching Hours, Salary Tracker, Income Adjustments, Personal Files, History and Audit Logs.')}</span>
-   <span>{t('Will remain')}: {t('Admin login, password, website design, branding, contact details and Teaching Resources.')}</span>
+   <span>{t('Will be cleared')}: {t('Students, Attendance, Schedules, Teaching Hours, Salary Tracker, Income Adjustments, History and Audit Logs.')}</span>
+   <span>{t('Will remain')}: {t('Admin login, password, website design, branding, contact details, Teaching Resources and uploaded Personal Files.')}</span>
   </div>
   <label>{t('Current admin password')}<input type="password" value={resetPassword} autoComplete="current-password" onChange={e=>setResetPassword(e.target.value)} placeholder={t('Enter your current admin password')}/></label>
   <label>{t('Type RESET ALL to confirm')}<input type="text" value={resetPhrase} autoComplete="off" onChange={e=>setResetPhrase(e.target.value)} placeholder="RESET ALL"/></label>
