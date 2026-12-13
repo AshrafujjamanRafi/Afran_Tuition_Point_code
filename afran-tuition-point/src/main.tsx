@@ -106,6 +106,27 @@ Object.assign(words,{
 ,
 
   'Search resources':'রিসোর্স খুঁজুন','Filter resources':'রিসোর্স ফিল্টার করুন','Tools':'টুল','Try another subject or search term.':'অন্য বিষয় বা শব্দ দিয়ে খুঁজে দেখুন।'
+,
+
+  'Reset Entire Website':'সম্পূর্ণ ওয়েবসাইট রিসেট',
+  'This clears all operational records and uploaded Personal Files. Your admin account, password, website design, branding and Teaching Resources will remain.':'এতে সব কার্যক্রমের তথ্য ও আপলোড করা Personal Files মুছে যাবে। Admin Account, Password, Website Design, Branding ও Teaching Resources থাকবে।',
+  'Will be cleared':'যা মুছে যাবে','Will remain':'যা থাকবে',
+  'Students, Attendance, Schedules, Teaching Hours, Salary Tracker, Income Adjustments, Personal Files, History and Audit Logs.':'শিক্ষার্থী, উপস্থিতি, সময়সূচি, পাঠদানের সময়, Salary Tracker, আয়ের সংশোধন, Personal Files, History ও Audit Logs।',
+  'Admin login, password, website design, branding, contact details and Teaching Resources.':'Admin Login, Password, Website Design, Branding, যোগাযোগের তথ্য ও Teaching Resources।',
+  'Current admin password':'বর্তমান Admin Password','Enter your current admin password':'বর্তমান Admin Password লিখুন',
+  'Type RESET ALL to confirm':'নিশ্চিত করতে RESET ALL লিখুন',
+  'This action cannot be undone. The reset requires your current admin password and a fresh confirmation.':'এই কাজ আর Undo করা যাবে না। Reset করতে বর্তমান Admin Password ও নতুন করে Confirmation লাগবে।',
+  'Final confirmation: permanently reset all website records and uploaded Personal Files? Your admin account and website design will remain.':'সব Website Record ও আপলোড করা Personal Files স্থায়ীভাবে মুছতে চান? Admin Account ও Website Design থাকবে।',
+  'Enter your current admin password.':'বর্তমান Admin Password লিখুন।',
+  'Type RESET ALL exactly to confirm.':'নিশ্চিত করতে হুবহু RESET ALL লিখুন।',
+  'Your admin session could not be verified. Please log in again.':'Admin Session যাচাই করা যায়নি। আবার Login করুন।',
+  'The admin account has no email address for password verification.':'Password যাচাইয়ের জন্য Admin Account-এর Email পাওয়া যায়নি।',
+  'Admin password is incorrect. Nothing was reset.':'Admin Password ভুল। কিছুই Reset করা হয়নি।',
+  'Password verification returned a different account. Reset cancelled.':'Password যাচাইয়ে ভিন্ন Account পাওয়া গেছে। Reset বাতিল করা হয়েছে।',
+  'Could not list Personal Files:':'Personal Files তালিকা পাওয়া যায়নি:',
+  'Could not remove uploaded Personal Files:':'আপলোড করা Personal Files মুছতে পারেনি:',
+  'Website reset completed. Admin account, website design and Teaching Resources remain.':'Website Reset সম্পন্ন হয়েছে। Admin Account, Website Design ও Teaching Resources অক্ষত আছে।',
+  
 
 });
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const formatDate=(value:any)=>{if(!value)return '—';const raw=String(value).slice(0,10);const match=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);return match?`${match[2]}/${match[3]}/${match[1]}`:raw};const formatDateTime=(value:any)=>{if(!value)return '';const d=new Date(value);return new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',month:'2-digit',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(d).replace(',',' ·')};const formatFileSize=(bytes:number)=>bytes<1024?`${bytes} B`:bytes<1048576?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1048576).toFixed(1)} MB`;const fileExtension=(name:string)=>String(name||'').split('.').pop()?.toLowerCase()||'';
@@ -229,7 +250,7 @@ const completedSchedule=(row:Row)=>Boolean(row.end_time&&row.day&&Date.parse(`${
 
 const formFieldLabels:Record<string,string>={name:'Full Name',phone:'Phone Number',institution:'Institution',level:'Class',subjects:'Subjects',guardian:'Guardian Phone',fee:'Monthly Tuition Fee',monthly_target:'Monthly Class Target',joined:'Starting Date',notes:'Notes',status:'Status',day:'Date',start_time:'Start Time',end_time:'End Time',student_id:'Student',subject:'Subject',class_name:'Class',location:'Location',mode:'Mode'};
 const scheduleHeaderLabels:Record<string,string>={day:'Date',start_time:'Start Time',name:'Student',class_name:'Class',subject:'Subject',mode:'Mode',status:'Status',Action:'Action',end_time:'End Time'};
-function Admin({t,switches}:{t:(s:string)=>string,switches:React.ReactNode}){const[auth,setAuth]=useState(false),[ready,setReady]=useState(false),[page,setPage]=useState('Overview'),[data,setData]=useState<Record<string,Row[]>>({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]}),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[date,setDate]=useState(today()),[search,setSearch]=useState(''),[filter,setFilter]=useState('active'),[sort,setSort]=useState(false),[period,setPeriod]=useState('Daily'),[editor,setEditor]=useState<{table:string,row:Row}|null>(null),[detail,setDetail]=useState<Row|null>(null),[marks,setMarks]=useState<Record<string,string>>({}),[trash,setTrash]=useState(false),[selected,setSelected]=useState<string[]>([]),[month,setMonth]=useState(today().slice(0,7));const[salaryYear,setSalaryYear]=useState(Number(today().slice(0,4)));const[hoursPeriod,setHoursPeriod]=useState('Weekly'),[hoursAnchor,setHoursAnchor]=useState(today()),[targetDrafts,setTargetDrafts]=useState<Record<string,string>>({}),[selectedFile,setSelectedFile]=useState<File|null>(null),[fileNameDraft,setFileNameDraft]=useState(''),[fileInputKey,setFileInputKey]=useState(0),[previewFile,setPreviewFile]=useState<Row|null>(null),[previewUrl,setPreviewUrl]=useState(''),[previewLoading,setPreviewLoading]=useState(false),[previewError,setPreviewError]=useState(''),[previewText,setPreviewText]=useState(''),[adjustmentDraft,setAdjustmentDraft]=useState<{id?:string,year:number,month:number,amount:string,note:string}>({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''}),[showHiddenSalaryStudents,setShowHiddenSalaryStudents]=useState(false),[resourceSearch,setResourceSearch]=useState(''),[resourceCategory,setResourceCategory]=useState('All Tools');
+function Admin({t,switches}:{t:(s:string)=>string,switches:React.ReactNode}){const[auth,setAuth]=useState(false),[ready,setReady]=useState(false),[page,setPage]=useState('Overview'),[data,setData]=useState<Record<string,Row[]>>({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]}),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[date,setDate]=useState(today()),[search,setSearch]=useState(''),[filter,setFilter]=useState('active'),[sort,setSort]=useState(false),[period,setPeriod]=useState('Daily'),[editor,setEditor]=useState<{table:string,row:Row}|null>(null),[detail,setDetail]=useState<Row|null>(null),[marks,setMarks]=useState<Record<string,string>>({}),[trash,setTrash]=useState(false),[selected,setSelected]=useState<string[]>([]),[month,setMonth]=useState(today().slice(0,7));const[salaryYear,setSalaryYear]=useState(Number(today().slice(0,4)));const[hoursPeriod,setHoursPeriod]=useState('Weekly'),[hoursAnchor,setHoursAnchor]=useState(today()),[targetDrafts,setTargetDrafts]=useState<Record<string,string>>({}),[selectedFile,setSelectedFile]=useState<File|null>(null),[fileNameDraft,setFileNameDraft]=useState(''),[fileInputKey,setFileInputKey]=useState(0),[previewFile,setPreviewFile]=useState<Row|null>(null),[previewUrl,setPreviewUrl]=useState(''),[previewLoading,setPreviewLoading]=useState(false),[previewError,setPreviewError]=useState(''),[previewText,setPreviewText]=useState(''),[adjustmentDraft,setAdjustmentDraft]=useState<{id?:string,year:number,month:number,amount:string,note:string}>({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''}),[showHiddenSalaryStudents,setShowHiddenSalaryStudents]=useState(false),[resourceSearch,setResourceSearch]=useState(''),[resourceCategory,setResourceCategory]=useState('All Tools'),[resetPassword,setResetPassword]=useState(''),[resetPhrase,setResetPhrase]=useState('');
 async function check(){if(!db){setReady(true);return}const {data:s}=await db.auth.getSession();if(s.session){const {data:a}=await db.from('admin_users').select('id').eq('id',s.session.user.id).maybeSingle();setAuth(!!a)}else setAuth(false);setReady(true)}
 async function load(){if(!db)return;setBusy(true);try{const tables=Object.keys(data);const results=await Promise.all(tables.map(async x=>{const rows:Row[]=[];for(let offset=0;;offset+=500){const r=await db!.from(x).select('*').order('created_at',{ascending:false}).order('id').range(offset,offset+499);if(r.error)throw r.error;rows.push(...(r.data||[]));if((r.data||[]).length<500)break}return rows}));setData(Object.fromEntries(tables.map((x,i)=>[x,results[i]])))}catch(e){setMsg(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
 useEffect(()=>{void check();const sub=db?.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){setAuth(false);setPreviewFile(null);setPreviewUrl('');setPreviewText('');setData({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]})}});return()=>{sub?.data.subscription.unsubscribe()}},[]);useEffect(()=>{if(auth)void load()},[auth]);useEffect(()=>{setMarks(Object.fromEntries(data.attendance.filter(a=>a.day===date).map(a=>[a.student_id,a.status])))},[date,data.attendance]);useEffect(()=>{setTargetDrafts({})},[month]);
@@ -421,6 +442,62 @@ async function clearAllHistory(){
  setBusy(false);
  if(result.error){setMsg(result.error.message);return}
  setSelected([]);setTrash(false);setMsg('All history permanently deleted');await load();
+}
+async function resetEntireWebsite(){
+ if(!db||busy)return;
+ if(!resetPassword){setMsg('Enter your current admin password.');return}
+ if(resetPhrase!=='RESET ALL'){setMsg('Type RESET ALL exactly to confirm.');return}
+ if(!window.confirm(t('Final confirmation: permanently reset all website records and uploaded Personal Files? Your admin account and website design will remain.')))return;
+ setBusy(true);setMsg('');
+ try{
+  // Require a fresh password authentication for the current admin.
+  const current=await db.auth.getUser();
+  if(current.error||!current.data.user)throw new Error('Your admin session could not be verified. Please log in again.');
+  const email=current.data.user.email;
+  if(!email)throw new Error('The admin account has no email address for password verification.');
+  const reauth=await db.auth.signInWithPassword({email,password:resetPassword});
+  if(reauth.error||!reauth.data.user)throw new Error('Admin password is incorrect. Nothing was reset.');
+  if(reauth.data.user.id!==current.data.user.id)throw new Error('Password verification returned a different account. Reset cancelled.');
+
+  // Personal Files are stored as objects in a private Storage bucket.
+  // List recursively first, then remove in small batches before clearing metadata.
+  const bucket=db.storage.from('admin-personal-files');
+  const storagePaths:string[]=[];
+  const collectStorageFiles=async(prefix:string):Promise<void>=>{
+   for(let offset=0;;offset+=100){
+    const listed=await bucket.list(prefix,{limit:100,offset,sortBy:{column:'name',order:'asc'}});
+    if(listed.error)throw new Error(`Could not list Personal Files: ${listed.error.message}`);
+    const items=listed.data||[];
+    for(const item of items){
+     const path=prefix?`${prefix}/${item.name}`:item.name;
+     const storageItem=item as unknown as Row;
+     if(!storageItem.id)await collectStorageFiles(path);
+     else storagePaths.push(path);
+    }
+    if(items.length<100)break;
+   }
+  };
+  await collectStorageFiles('');
+  for(let i=0;i<storagePaths.length;i+=100){
+   const removed=await bucket.remove(storagePaths.slice(i,i+100));
+   if(removed.error)throw new Error(`Could not remove uploaded Personal Files: ${removed.error.message}. Website records have not been reset.`);
+  }
+
+  const reset=await db.rpc('reset_all_website_data',{p_confirmation:resetPhrase});
+  if(reset.error)throw new Error(reset.error.message||'The database reset failed.');
+  setResetPassword('');setResetPhrase('');
+  setSelected([]);setMarks({});setTargetDrafts({});setEditor(null);setDetail(null);
+  setPreviewFile(null);setPreviewUrl('');setPreviewText('');setPreviewError('');
+  setShowHiddenSalaryStudents(false);
+  setAdjustmentDraft({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''});
+  setPage('Overview');
+  setBusy(false);
+  await load();
+  setMsg('Website reset completed. Admin account, website design and Teaching Resources remain.');
+ }catch(error){
+  setMsg(error instanceof Error?error.message:String(error));
+  setBusy(false);
+ }
 }
 async function history(op:string){if(!db||!selected.length||!confirm(t('Confirm action?'))||(op==='purge'&&!confirm(t('Permanently delete')+'?')))return;const r=await db.rpc('manage_history',{ids:selected,operation:op});setMsg(r.error?r.error.message:'Saved');setSelected([]);await load()}
 function csv(table:string){const rows=data[table];if(!rows.length)return;const keys=Object.keys(rows[0]);const exportHeader=(k:string)=>k==='level'||k==='class_name'?'Class':k;const escape=(v:any)=>'"'+String(v??'').replace(/^[=+@\-]/,"'$&").replaceAll('"','""')+'"';const dateKeys=['day','joined','paid_date','cycle_start_date','archived_at','created_at','marked_at'];const dateTimeKeys=['marked_at'];const content=[keys.map(exportHeader).join(','),...rows.map(r=>keys.map(k=>escape(dateTimeKeys.includes(k)&&r[k]?formatDateTime(r[k]):dateKeys.includes(k)&&r[k]?formatDate(r[k]):r[k])).join(','))].join('\n');const url=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=table+'.csv';a.click();URL.revokeObjectURL(url)}
@@ -723,7 +800,20 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
  </section>
 </>}
 {page==='History'&&<><div className="controls history-toolbar"><button className="outline" onClick={()=>{setTrash(!trash);setSelected([])}}>{t(trash?'History':'Trash')}</button><button disabled={!selected.length} onClick={()=>history(trash?'restore':'trash')}>{t(trash?'Restore':'Delete')}</button>{trash&&<button disabled={!selected.length} onClick={()=>history('purge')}>{t('Permanently delete')}</button>}<button className="danger-button" disabled={busy||(!data.activity_logs.length&&!data.audit_events.length)} onClick={()=>void clearAllHistory()}>{t('Delete All History')}</button></div>{data.activity_logs.filter(r=>Boolean(r.trashed_at)===trash).map(r=><details key={r.id}><summary><input type="checkbox" checked={selected.includes(r.id)} onChange={e=>setSelected(v=>e.target.checked?[...v,r.id]:v.filter(x=>x!==r.id))}/> {t(r.entity)} · {t(r.action)} · {r.current?.name||r.previous?.name||student(r.current?.student_id||r.previous?.student_id||'')} · {new Date(r.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</summary><p>{t('Previous')}</p><pre>{JSON.stringify(displaySnapshot(r.previous),null,2)}</pre><p>{t('New')}</p><pre>{JSON.stringify(displaySnapshot(r.current),null,2)}</pre></details>)}<h2>{t('Audit trail')}</h2>{data.audit_events.map(r=><p key={r.id}>{t(r.action)} · {r.record_id} · {new Date(r.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</p>)}</>}
-{page==='Settings'&&<form onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const r=await db!.auth.updateUser({password:String(f.get('password'))});setMsg(r.error?r.error.message:'Saved')}}><h2>{t('Change password')}</h2><label>{t('New password')}<input type="password" name="password" minLength={10} required autoComplete="new-password"/></label><button>{t('Save')}</button></form>}
+{page==='Settings'&&<>
+ <form className="settings-password-form" onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const r=await db!.auth.updateUser({password:String(f.get('password'))});setMsg(r.error?r.error.message:'Saved')}}><h2>{t('Change password')}</h2><label>{t('New password')}<input type="password" name="password" minLength={10} required autoComplete="new-password"/></label><button>{t('Save')}</button></form>
+ <section className="danger-zone">
+  <div className="danger-zone-heading"><span className="danger-zone-icon">!</span><div><h2>{t('Reset Entire Website')}</h2><p>{t('This clears all operational records and uploaded Personal Files. Your admin account, password, website design, branding and Teaching Resources will remain.')}</p></div></div>
+  <div className="danger-zone-list">
+   <span>{t('Will be cleared')}: {t('Students, Attendance, Schedules, Teaching Hours, Salary Tracker, Income Adjustments, Personal Files, History and Audit Logs.')}</span>
+   <span>{t('Will remain')}: {t('Admin login, password, website design, branding, contact details and Teaching Resources.')}</span>
+  </div>
+  <label>{t('Current admin password')}<input type="password" value={resetPassword} autoComplete="current-password" onChange={e=>setResetPassword(e.target.value)} placeholder={t('Enter your current admin password')}/></label>
+  <label>{t('Type RESET ALL to confirm')}<input type="text" value={resetPhrase} autoComplete="off" onChange={e=>setResetPhrase(e.target.value)} placeholder="RESET ALL"/></label>
+  <button type="button" className="danger-button reset-entire-website-button" disabled={busy||!resetPassword||resetPhrase!=='RESET ALL'} onClick={()=>void resetEntireWebsite()}>{busy?t('Working…'):t('Reset Entire Website')}</button>
+  <small>{t('This action cannot be undone. The reset requires your current admin password and a fresh confirmation.')}</small>
+ </section>
+</>}
 {previewFile&&<div className="overlay file-preview-overlay" onClick={()=>{setPreviewFile(null);setPreviewUrl('');setPreviewText('');setPreviewError('')}}>
  <section className="file-preview-modal" onClick={e=>e.stopPropagation()}>
   <header className="file-preview-header">
