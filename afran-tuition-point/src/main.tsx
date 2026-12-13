@@ -56,10 +56,56 @@ Object.assign(words,{
   'Tuition completed — salary due':'টিউশন সম্পন্ন — বেতন সংগ্রহ বাকি',
   'These students have completed their monthly teaching target. Please record their tuition payment.':'এই শিক্ষার্থীদের মাসিক ক্লাসের লক্ষ্য পূরণ হয়েছে। অনুগ্রহ করে টিউশন ফি সংগ্রহ ও রেকর্ড করুন।',
   'Track remaining teaching days for each student and complete their monthly tuition target.':'প্রত্যেক শিক্ষার্থীর বাকি ক্লাসের দিন ও মাসিক টিউশন লক্ষ্য এখানে দেখুন।',
-  'Date format':'মাস/দিন/বছর','Personal Files':'ব্যক্তিগত ফাইল','Upload a file':'ফাইল আপলোড করুন','Display name':'প্রদর্শিত নাম','Choose file':'ফাইল নির্বাচন করুন','No files uploaded yet':'এখনও কোনো ফাইল আপলোড করা হয়নি','Original file':'মূল ফাইল','File size':'ফাইলের আকার','Uploaded':'আপলোড হয়েছে','Download':'ডাউনলোড','File name':'ফাইলের নাম','Only you as admin can access these files.':'শুধু অ্যাডমিন হিসেবে আপনি এই ফাইলগুলো দেখতে পারবেন।','Current students':'বর্তমান শিক্ষার্থী','Students by subject':'বিষয় অনুযায়ী শিক্ষার্থী','Students by class':'শ্রেণি অনুযায়ী শিক্ষার্থী','No students in this group':'এই বিভাগে কোনো শিক্ষার্থী নেই','Not assigned':'শ্রেণি নির্ধারিত নয়','Mark attendance':'উপস্থিতি চিহ্নিত করুন','Marked':'চিহ্নিত হয়েছে','Upload':'আপলোড','Delete file':'ফাইল মুছুন','Are you sure you want to delete this file?':'আপনি কি নিশ্চিত এই ফাইলটি মুছতে চান?','File uploaded':'ফাইল আপলোড হয়েছে','File deleted':'ফাইল মুছে ফেলা হয়েছে','Select a file and enter a display name.':'একটি ফাইল নির্বাচন করে প্রদর্শিত নাম লিখুন।','Maximum file size is 50 MB.':'সর্বোচ্চ ফাইলের আকার ৫০ এমবি।','Developed by':'ডেভেলপ করেছেন','Attendance saved':'উপস্থিতি সংরক্ষিত হয়েছে','Attendance unmarked':'উপস্থিতির চিহ্ন সরানো হয়েছে','Cycle':'চক্র'
+  'Date format':'মাস/দিন/বছর','Personal Files':'ব্যক্তিগত ফাইল','Upload a file':'ফাইল আপলোড করুন','Display name':'প্রদর্শিত নাম','Choose file':'ফাইল নির্বাচন করুন','No files uploaded yet':'এখনও কোনো ফাইল আপলোড করা হয়নি','Original file':'মূল ফাইল','File size':'ফাইলের আকার','Uploaded':'আপলোড হয়েছে','Download':'ডাউনলোড','File name':'ফাইলের নাম','Only you as admin can access these files.':'শুধু অ্যাডমিন হিসেবে আপনি এই ফাইলগুলো দেখতে পারবেন।','Current students':'বর্তমান শিক্ষার্থী','Students by subject':'বিষয় অনুযায়ী শিক্ষার্থী','Students by class':'শ্রেণি অনুযায়ী শিক্ষার্থী','No students in this group':'এই বিভাগে কোনো শিক্ষার্থী নেই','Not assigned':'শ্রেণি নির্ধারিত নয়','Select student first':'আগে শিক্ষার্থী নির্বাচন করুন','Select subject':'বিষয় নির্বাচন করুন','No saved subjects':'কোনো সংরক্ষিত বিষয় নেই','Class is filled from the student profile.':'শিক্ষার্থীর প্রোফাইল থেকে শ্রেণি নেওয়া হয়েছে।','Choose from the student’s saved subjects.':'শিক্ষার্থীর সংরক্ষিত বিষয় থেকে নির্বাচন করুন।','Mark attendance':'উপস্থিতি চিহ্নিত করুন','Marked':'চিহ্নিত হয়েছে','Upload':'আপলোড','Delete file':'ফাইল মুছুন','Are you sure you want to delete this file?':'আপনি কি নিশ্চিত এই ফাইলটি মুছতে চান?','File uploaded':'ফাইল আপলোড হয়েছে','File deleted':'ফাইল মুছে ফেলা হয়েছে','Select a file and enter a display name.':'একটি ফাইল নির্বাচন করে প্রদর্শিত নাম লিখুন।','Maximum file size is 50 MB.':'সর্বোচ্চ ফাইলের আকার ৫০ এমবি।','Maximum file size is 50 MB on the current Supabase Free plan.':'বর্তমান Supabase Free প্ল্যানে সর্বোচ্চ ফাইল ৫০ এমবি।','Maximum file size is 50 MB on the current Supabase Free plan. A larger limit requires a plan upgrade.':'বর্তমান Supabase Free প্ল্যানে সর্বোচ্চ ফাইল ৫০ এমবি। এর বেশি করতে প্ল্যান আপগ্রেড করতে হবে।','Developed by':'ডেভেলপ করেছেন','Attendance saved':'উপস্থিতি সংরক্ষিত হয়েছে','Attendance unmarked':'উপস্থিতির চিহ্ন সরানো হয়েছে','Cycle':'চক্র','Delete All History':'সব History মুছে ফেলুন','Type DELETE ALL HISTORY to permanently clear History and Audit Trail.':'History ও Audit Trail স্থায়ীভাবে মুছতে DELETE ALL HISTORY লিখুন।','All history permanently deleted':'সব History স্থায়ীভাবে মুছে ফেলা হয়েছে','Click to record payment':'Payment রেকর্ড করতে ক্লিক করুন','Blank months are available to record a payment.':'ফাঁকা মাসের ঘরে ক্লিক করে Payment রেকর্ড করতে পারবেন।','Remove this payment mark? The amount will be removed from income totals.':'এই Payment চিহ্ন সরাবেন? টাকাটি মোট আয় থেকে বাদ যাবে।',
+  'Preview':'প্রিভিউ','Open in New Tab':'নতুন ট্যাবে খুলুন','Preview file':'ফাইল প্রিভিউ',
+  'Preview is not available for this file type. You can try opening it in a new tab or download it.':'এই ফাইলের প্রিভিউ সমর্থিত নয়। নতুন ট্যাবে খুলে দেখুন অথবা ডাউনলোড করুন।',
+  'Office files are previewed using Microsoft Office Online. A temporary secure link is shared with the viewer for 10 minutes.':'Office ফাইল Microsoft Office Online দিয়ে দেখা হয়। ১০ মিনিটের জন্য একটি নিরাপদ অস্থায়ী লিংক Viewer-কে দেওয়া হয়।',
+  'Remove from Salary Tracker':'Salary Tracker থেকে সরান','Restore to Salary Tracker':'Salary Tracker-এ ফিরিয়ে আনুন',
+  'Hidden students':'লুকানো শিক্ষার্থী','Show hidden students':'লুকানো শিক্ষার্থী দেখুন','Hide student':'শিক্ষার্থী লুকান',
+  'Income Adjustments':'আয়ের সংশোধন','Add adjustment':'সংশোধন যোগ করুন','Edit adjustment':'সংশোধন সম্পাদনা',
+  'Adjustment amount':'সংশোধনের পরিমাণ','Reason / Note':'কারণ / নোট','Tuition Income':'টিউশন আয়',
+  'Adjustment':'সংশোধন','Delete this income adjustment? The monthly total will be recalculated.':'এই আয় সংশোধন মুছবেন? মাসিক মোট আবার হিসাব হবে।',
+  'Remove this student from Salary Tracker? Previous paid income will remain in totals.':'এই শিক্ষার্থীকে Salary Tracker থেকে সরাবেন? আগের পরিশোধিত আয় মোট হিসাবে থাকবে।',
+  'Restore this student to Salary Tracker?':'এই শিক্ষার্থীকে Salary Tracker-এ ফিরিয়ে আনবেন?',
+  'Student removed from Salary Tracker':'শিক্ষার্থী Salary Tracker থেকে সরানো হয়েছে',
+  'Student restored to Salary Tracker':'শিক্ষার্থী Salary Tracker-এ ফিরিয়ে আনা হয়েছে',
+  'Income adjustment saved':'আয়ের সংশোধন সংরক্ষিত হয়েছে','Income adjustment deleted':'আয়ের সংশোধন মুছে ফেলা হয়েছে',
+  'Adjustment amount must be a non-zero number':'সংশোধনের পরিমাণ শূন্য ছাড়া অন্য সংখ্যা হতে হবে',
+  'Enter a reason for this adjustment':'সংশোধনের কারণ লিখুন','Delete adjustment':'সংশোধন মুছুন',
+  'Text preview is limited to 5 MB. Use Open in New Tab or Download.':'টেক্সট প্রিভিউ ৫ এমবি পর্যন্ত। নতুন ট্যাবে খুলুন অথবা ডাউনলোড করুন।',
+  'Could not create a secure preview link.':'নিরাপদ প্রিভিউ লিংক তৈরি করা যায়নি।','Could not load the text preview.':'টেক্সট প্রিভিউ লোড করা যায়নি।',
+  'Preview could not be opened.':'প্রিভিউ খোলা যায়নি।','Income correction':'আয়ের সংশোধন','Export Adjustments':'সংশোধন রপ্তানি','Add a positive or negative correction. The original student payment records remain unchanged.':'ইতিবাচক বা ঋণাত্মক সংশোধন যোগ করুন। শিক্ষার্থীর মূল পেমেন্ট রেকর্ড অপরিবর্তিত থাকবে।','Saved adjustments':'সংরক্ষিত সংশোধন','No adjustments for this year':'এই বছরে কোনো সংশোধন নেই','Explain why this correction is needed':'এই সংশোধনের কারণ লিখুন','Save changes':'পরিবর্তন সংরক্ষণ করুন','Previous paid income remains included in totals.':'আগের পরিশোধিত আয় মোট হিসাবে থাকবে।'
+,
+
+  'Teaching Resources':'পাঠদানের রিসোর্স','Teaching tools for your lessons':'তোমার পাঠদানের জন্য প্রয়োজনীয় টুলস',
+  'A curated collection of interactive tools, simulators and visual resources. Open any tool in a new tab when you need it during a lesson.':'ইন্টারঅ্যাকটিভ টুল, সিমুলেটর ও ভিজ্যুয়াল রিসোর্সের একটি সংগ্রহ। ক্লাসের প্রয়োজনে যেকোনো টুল নতুন ট্যাবে খুলে ব্যবহার করো।',
+  'All Tools':'সব টুল','Physics':'পদার্থবিজ্ঞান','Electronics':'ইলেকট্রনিক্স','Mathematics':'গণিত','Chemistry':'রসায়ন','Biology':'জীববিজ্ঞান','Visual Teaching':'ভিজ্যুয়াল পাঠদান',
+  'Open Tool':'টুল খুলুন','Best for':'যে কাজে উপযোগী','No matching tools':'কোনো মিল পাওয়া যায়নি',
+  'Interactive Physics Applets':'ইন্টারঅ্যাকটিভ পদার্থবিজ্ঞানের অ্যাপলেট',
+  'Electronics & Circuit Experiments':'ইলেকট্রনিক্স ও সার্কিট পরীক্ষা',
+  'Dynamic Mathematics Tools':'ডাইনামিক গণিতের টুল',
+  'Graphing Calculator':'গ্রাফ আঁকার ক্যালকুলেটর',
+  'Computational Knowledge Engine':'গণনা ও জ্ঞানভিত্তিক ইঞ্জিন',
+  'Digital Whiteboard & Diagrams':'ডিজিটাল হোয়াইটবোর্ড ও ডায়াগ্রাম',
+  'Interactive 3D Human Anatomy':'মানবদেহের ইন্টারঅ্যাকটিভ 3D অ্যানাটমি',
+  'Interactive Science & Math Simulations':'বিজ্ঞান ও গণিতের ইন্টারঅ্যাকটিভ সিমুলেশন',
+  'Interactive Periodic Table':'ইন্টারঅ্যাকটিভ পর্যায় সারণি',
+  'Interactive physics applets for demonstrating mechanics, forces, motion, waves, electrodynamics, optics, thermodynamics and modern physics. Change variables and show students how physical systems behave.':'মেকানিক্স, বল, গতি, তরঙ্গ, তড়িৎচুম্বকত্ব, আলোকবিজ্ঞান, তাপগতিবিদ্যা ও আধুনিক পদার্থবিজ্ঞান বোঝাতে ইন্টারঅ্যাকটিভ অ্যাপলেট। বিভিন্ন মান পরিবর্তন করে শিক্ষার্থীদের ভৌত ব্যবস্থার আচরণ দেখাতে পারবে।',
+  'Build and modify electronic circuits, switch components on or off, and watch animated current and voltage behaviour. Useful for explaining circuit diagrams, Ohm’s law, resistors and LRC circuits.':'ইলেকট্রনিক সার্কিট তৈরি ও পরিবর্তন করো, সুইচ অন-অফ করো এবং কারেন্ট ও ভোল্টেজের অ্যানিমেশন দেখো। সার্কিট ডায়াগ্রাম, ওহমের সূত্র, রেজিস্টর ও LRC সার্কিট বোঝাতে উপযোগী।',
+  'Explore algebra, geometry, functions, graphs, measurements, probability, statistics and 3D mathematics. Create dynamic constructions to demonstrate how mathematical relationships change.':'বীজগণিত, জ্যামিতি, ফাংশন, গ্রাফ, পরিমাপ, সম্ভাবনা, পরিসংখ্যান ও 3D গণিত শেখার টুল। ডাইনামিক নির্মাণের মাধ্যমে গাণিতিক সম্পর্কের পরিবর্তন দেখাতে পারবে।',
+  'Plot points, equations and curves; create tables; inspect intercepts and intersections; and use sliders to show how changing a parameter affects a graph.':'বিন্দু, সমীকরণ ও বক্ররেখার গ্রাফ আঁকো; টেবিল তৈরি করো; ছেদবিন্দু দেখো এবং Slider দিয়ে কোনো প্যারামিটার বদলালে গ্রাফ কীভাবে পরিবর্তিত হয় তা বোঝাও।',
+  'Enter natural-language questions or mathematical expressions to calculate and explore algebra, calculus, statistics, physics, chemistry, units and plots. Helpful for checking calculations and investigating problems.':'সাধারণ ভাষায় প্রশ্ন বা গাণিতিক এক্সপ্রেশন লিখে বীজগণিত, ক্যালকুলাস, পরিসংখ্যান, পদার্থবিজ্ঞান, রসায়ন, একক ও গ্রাফ নিয়ে হিসাব ও অনুসন্ধান করো। গণনা যাচাই ও সমস্যা বিশ্লেষণে সহায়ক।',
+  'Sketch hand-drawn style diagrams, flowcharts, concept maps and lesson explanations on a flexible whiteboard. Useful for breaking down a difficult topic visually or planning a lesson.':'হাতে আঁকা স্টাইলে ডায়াগ্রাম, ফ্লোচার্ট, কনসেপ্ট ম্যাপ ও পাঠের ব্যাখ্যা তৈরি করো। কঠিন বিষয়কে ছবির মাধ্যমে বোঝানো বা লেসন পরিকল্পনায় কাজে লাগে।',
+  'Explore interactive 3D models of human anatomy, body systems, physiology, conditions and treatments. Rotate and inspect structures to make biological and health-science topics easier to explain.':'মানবদেহের অ্যানাটমি, অঙ্গতন্ত্র, ফিজিওলজি, রোগাবস্থা ও চিকিৎসার ইন্টারঅ্যাকটিভ 3D মডেল দেখো। মডেল ঘুরিয়ে বিভিন্ন গঠন পরীক্ষা করে জীববিজ্ঞান ও স্বাস্থ্যবিজ্ঞানের বিষয় বোঝাও।',
+  'Use free, research-based interactive simulations across physics, chemistry, biology, earth and space science, and mathematics. Students can change variables, experiment and observe results.':'পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, পৃথিবী ও মহাকাশবিজ্ঞান এবং গণিতের গবেষণাভিত্তিক ফ্রি সিমুলেশন ব্যবহার করো। শিক্ষার্থীরা মান পরিবর্তন করে পরীক্ষা চালাতে ও ফলাফল পর্যবেক্ষণ করতে পারবে।',
+  'Explore the periodic table with element information and interactive views of properties, electron configurations, isotopes and compounds. Useful for comparing elements and teaching periodic trends.':'মৌলের তথ্য, ধর্ম, ইলেকট্রন বিন্যাস, আইসোটোপ ও যৌগের ইন্টারঅ্যাকটিভ ভিউসহ পর্যায় সারণি দেখো। মৌল তুলনা ও পর্যায়বৃত্ত ধর্ম শেখাতে উপযোগী।'
+,
+
+  'Search resources':'রিসোর্স খুঁজুন','Filter resources':'রিসোর্স ফিল্টার করুন','Tools':'টুল','Try another subject or search term.':'অন্য বিষয় বা শব্দ দিয়ে খুঁজে দেখুন।'
 
 });
-const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const formatDate=(value:any)=>{if(!value)return '—';const raw=String(value).slice(0,10);const match=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);return match?`${match[2]}/${match[3]}/${match[1]}`:raw};const formatDateTime=(value:any)=>{if(!value)return '';const d=new Date(value);return new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',month:'2-digit',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(d).replace(',',' ·')};const formatFileSize=(bytes:number)=>bytes<1024?`${bytes} B`:bytes<1048576?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1048576).toFixed(1)} MB`;const pct=(a:Row[])=>attendancePercentage(a);const go=(path:string)=>{location.href=path};
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const formatDate=(value:any)=>{if(!value)return '—';const raw=String(value).slice(0,10);const match=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);return match?`${match[2]}/${match[3]}/${match[1]}`:raw};const formatDateTime=(value:any)=>{if(!value)return '';const d=new Date(value);return new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',month:'2-digit',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(d).replace(',',' ·')};const formatFileSize=(bytes:number)=>bytes<1024?`${bytes} B`:bytes<1048576?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1048576).toFixed(1)} MB`;const fileExtension=(name:string)=>String(name||'').split('.').pop()?.toLowerCase()||'';
+const filePreviewKind=(fileRow:Row)=>{const ext=fileExtension(fileRow.original_name||fileRow.display_name),mime=String(fileRow.content_type||'').toLowerCase();if(mime.startsWith('image/')||['png','jpg','jpeg','gif','webp','bmp','svg'].includes(ext))return 'image';if(mime==='application/pdf'||ext==='pdf')return 'pdf';if(['doc','docx','xls','xlsx','ppt','pptx'].includes(ext))return 'office';if(mime.startsWith('text/')||['txt','csv','md','json','xml','log'].includes(ext))return 'text';return 'unsupported'};const pct=(a:Row[])=>attendancePercentage(a);const go=(path:string)=>{location.href=path};
 
 type IconName='phone'|'facebook'|'whatsapp'|'pin'|'book'|'cap'|'target'|'monitor';
 function Icon({name}:{name:IconName}){
@@ -151,11 +197,24 @@ return <>
     </div>
   </section>
 </main>
-<footer className="site-footer"><Brand /><span>{t('Afran Islam Torun')} · +880 1631-951696</span><a href="/admin">{t('Admin login')} ↗</a><span>© {new Date().getFullYear()} Torun's Tuition Point · {t('All rights reserved.')}</span></footer><div className="developer-credit"><span>Developed by</span><strong>Ashrafujjaman Rafi</strong><span className="developer-credit-mark">✦</span></div>
+<footer className="site-footer"><Brand /><span>{t('Afran Islam Torun')} · +880 1631-951696</span><a href="/admin">{t('Admin login')} ↗</a><span>© {new Date().getFullYear()} Torun's Tuition Point · {t('All rights reserved.')}</span></footer><div className="developer-credit">Developed by Ashrafujjaman Rafi</div>
 </>}
 const studentFields=['name','phone','institution','level','subjects','guardian','fee','monthly_target','joined','notes','status'];
-const scheduleFields=['day','start_time','end_time','student_id','subject','class_name','location','mode','notes'];
+const scheduleFields=['day','start_time','end_time','student_id','class_name','subject','location','mode','notes'];
 const classOptions=['9','10','HSC 1st Year','HSC 2nd Year','Admission'];
+const teachingResources=[
+ {id:'walter-fendt',name:'Walter Fendt',subtitle:'Interactive Physics Applets',icon:'⚛️',url:'https://www.walter-fendt.de/html5/phen/',subjects:['Physics'],description:'Interactive physics applets for demonstrating mechanics, forces, motion, waves, electrodynamics, optics, thermodynamics and modern physics. Change variables and show students how physical systems behave.'},
+ {id:'falstad',name:'Falstad Circuit Simulator',subtitle:'Electronics & Circuit Experiments',icon:'🔌',url:'https://www.falstad.com/circuit/',subjects:['Physics','Electronics'],description:'Build and modify electronic circuits, switch components on or off, and watch animated current and voltage behaviour. Useful for explaining circuit diagrams, Ohm’s law, resistors and LRC circuits.'},
+ {id:'geogebra',name:'GeoGebra',subtitle:'Dynamic Mathematics Tools',icon:'📐',url:'https://www.geogebra.org/',subjects:['Mathematics'],description:'Explore algebra, geometry, functions, graphs, measurements, probability, statistics and 3D mathematics. Create dynamic constructions to demonstrate how mathematical relationships change.'},
+ {id:'desmos',name:'Desmos',subtitle:'Graphing Calculator',icon:'📈',url:'https://www.desmos.com/calculator',subjects:['Mathematics'],description:'Plot points, equations and curves; create tables; inspect intercepts and intersections; and use sliders to show how changing a parameter affects a graph.'},
+ {id:'wolfram-alpha',name:'Wolfram Alpha',subtitle:'Computational Knowledge Engine',icon:'🧮',url:'https://www.wolframalpha.com/',subjects:['Mathematics','Physics','Chemistry'],description:'Enter natural-language questions or mathematical expressions to calculate and explore algebra, calculus, statistics, physics, chemistry, units and plots. Helpful for checking calculations and investigating problems.'},
+ {id:'excalidraw',name:'Excalidraw',subtitle:'Digital Whiteboard & Diagrams',icon:'✏️',url:'https://excalidraw.com/',subjects:['Visual Teaching'],description:'Sketch hand-drawn style diagrams, flowcharts, concept maps and lesson explanations on a flexible whiteboard. Useful for breaking down a difficult topic visually or planning a lesson.'},
+ {id:'biodigital',name:'BioDigital Human',subtitle:'Interactive 3D Human Anatomy',icon:'🫀',url:'https://human.biodigital.com/',subjects:['Biology'],description:'Explore interactive 3D models of human anatomy, body systems, physiology, conditions and treatments. Rotate and inspect structures to make biological and health-science topics easier to explain.'},
+ {id:'phet',name:'PhET Interactive Simulations',subtitle:'Interactive Science & Math Simulations',icon:'🧪',url:'https://phet.colorado.edu/',subjects:['Physics','Mathematics','Chemistry','Biology'],description:'Use free, research-based interactive simulations across physics, chemistry, biology, earth and space science, and mathematics. Students can change variables, experiment and observe results.'},
+ {id:'ptable',name:'Ptable',subtitle:'Interactive Periodic Table',icon:'⚗️',url:'https://ptable.com/',subjects:['Chemistry'],description:'Explore the periodic table with element information and interactive views of properties, electron configurations, isotopes and compounds. Useful for comparing elements and teaching periodic trends.'}
+] as const;
+const teachingResourceCategories=['All Tools','Physics','Electronics','Mathematics','Chemistry','Biology','Visual Teaching'] as const;
+
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monthApplies=(studentRow:Row,monthNumber:number,year:number)=>{if(studentRow.joined){const joinedYear=Number(String(studentRow.joined).slice(0,4));const joinedMonth=Number(String(studentRow.joined).slice(5,7));if(!(year>joinedYear||(year===joinedYear&&monthNumber>=joinedMonth)))return false}if(studentRow.archived_at){const archived=String(studentRow.archived_at);const archivedYear=Number(archived.slice(0,4));const archivedMonth=Number(archived.slice(5,7));if(year>archivedYear||(year===archivedYear&&monthNumber>archivedMonth))return false}return true};
 const scheduleMinutes=(row:Row)=>{if(!row.start_time||!row.end_time)return 0;const [sh,sm]=String(row.start_time).slice(0,5).split(':').map(Number);const [eh,em]=String(row.end_time).slice(0,5).split(':').map(Number);if([sh,sm,eh,em].some(n=>!Number.isFinite(n)))return 0;let total=(eh*60+em)-(sh*60+sm);if(total<0)return 0;return total};
@@ -166,10 +225,10 @@ const completedSchedule=(row:Row)=>Boolean(row.end_time&&row.day&&Date.parse(`${
 
 const formFieldLabels:Record<string,string>={name:'Full Name',phone:'Phone Number',institution:'Institution',level:'Class',subjects:'Subjects',guardian:'Guardian Phone',fee:'Monthly Tuition Fee',monthly_target:'Monthly Class Target',joined:'Starting Date',notes:'Notes',status:'Status',day:'Date',start_time:'Start Time',end_time:'End Time',student_id:'Student',subject:'Subject',class_name:'Class',location:'Location',mode:'Mode'};
 const scheduleHeaderLabels:Record<string,string>={day:'Date',start_time:'Start Time',name:'Student',class_name:'Class',subject:'Subject',mode:'Mode',status:'Status',Action:'Action',end_time:'End Time'};
-function Admin({t,switches}:{t:(s:string)=>string,switches:React.ReactNode}){const[auth,setAuth]=useState(false),[ready,setReady]=useState(false),[page,setPage]=useState('Overview'),[data,setData]=useState<Record<string,Row[]>>({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],activity_logs:[],audit_events:[]}),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[date,setDate]=useState(today()),[search,setSearch]=useState(''),[filter,setFilter]=useState('active'),[sort,setSort]=useState(false),[period,setPeriod]=useState('Daily'),[editor,setEditor]=useState<{table:string,row:Row}|null>(null),[detail,setDetail]=useState<Row|null>(null),[marks,setMarks]=useState<Record<string,string>>({}),[trash,setTrash]=useState(false),[selected,setSelected]=useState<string[]>([]),[month,setMonth]=useState(today().slice(0,7));const[salaryYear,setSalaryYear]=useState(Number(today().slice(0,4)));const[hoursPeriod,setHoursPeriod]=useState('Weekly'),[hoursAnchor,setHoursAnchor]=useState(today()),[targetDrafts,setTargetDrafts]=useState<Record<string,string>>({}),[selectedFile,setSelectedFile]=useState<File|null>(null),[fileNameDraft,setFileNameDraft]=useState(''),[fileInputKey,setFileInputKey]=useState(0);
+function Admin({t,switches}:{t:(s:string)=>string,switches:React.ReactNode}){const[auth,setAuth]=useState(false),[ready,setReady]=useState(false),[page,setPage]=useState('Overview'),[data,setData]=useState<Record<string,Row[]>>({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]}),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[date,setDate]=useState(today()),[search,setSearch]=useState(''),[filter,setFilter]=useState('active'),[sort,setSort]=useState(false),[period,setPeriod]=useState('Daily'),[editor,setEditor]=useState<{table:string,row:Row}|null>(null),[detail,setDetail]=useState<Row|null>(null),[marks,setMarks]=useState<Record<string,string>>({}),[trash,setTrash]=useState(false),[selected,setSelected]=useState<string[]>([]),[month,setMonth]=useState(today().slice(0,7));const[salaryYear,setSalaryYear]=useState(Number(today().slice(0,4)));const[hoursPeriod,setHoursPeriod]=useState('Weekly'),[hoursAnchor,setHoursAnchor]=useState(today()),[targetDrafts,setTargetDrafts]=useState<Record<string,string>>({}),[selectedFile,setSelectedFile]=useState<File|null>(null),[fileNameDraft,setFileNameDraft]=useState(''),[fileInputKey,setFileInputKey]=useState(0),[previewFile,setPreviewFile]=useState<Row|null>(null),[previewUrl,setPreviewUrl]=useState(''),[previewLoading,setPreviewLoading]=useState(false),[previewError,setPreviewError]=useState(''),[previewText,setPreviewText]=useState(''),[adjustmentDraft,setAdjustmentDraft]=useState<{id?:string,year:number,month:number,amount:string,note:string}>({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''}),[showHiddenSalaryStudents,setShowHiddenSalaryStudents]=useState(false),[resourceSearch,setResourceSearch]=useState(''),[resourceCategory,setResourceCategory]=useState('All Tools');
 async function check(){if(!db){setReady(true);return}const {data:s}=await db.auth.getSession();if(s.session){const {data:a}=await db.from('admin_users').select('id').eq('id',s.session.user.id).maybeSingle();setAuth(!!a)}else setAuth(false);setReady(true)}
 async function load(){if(!db)return;setBusy(true);try{const tables=Object.keys(data);const results=await Promise.all(tables.map(async x=>{const rows:Row[]=[];for(let offset=0;;offset+=500){const r=await db!.from(x).select('*').order('created_at',{ascending:false}).order('id').range(offset,offset+499);if(r.error)throw r.error;rows.push(...(r.data||[]));if((r.data||[]).length<500)break}return rows}));setData(Object.fromEntries(tables.map((x,i)=>[x,results[i]])))}catch(e){setMsg(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
-useEffect(()=>{void check();const sub=db?.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){setAuth(false);setData({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],activity_logs:[],audit_events:[]})}});return()=>{sub?.data.subscription.unsubscribe()}},[]);useEffect(()=>{if(auth)void load()},[auth]);useEffect(()=>{setMarks(Object.fromEntries(data.attendance.filter(a=>a.day===date).map(a=>[a.student_id,a.status])))},[date,data.attendance]);useEffect(()=>{setTargetDrafts({})},[month]);
+useEffect(()=>{void check();const sub=db?.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){setAuth(false);setPreviewFile(null);setPreviewUrl('');setPreviewText('');setData({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]})}});return()=>{sub?.data.subscription.unsubscribe()}},[]);useEffect(()=>{if(auth)void load()},[auth]);useEffect(()=>{setMarks(Object.fromEntries(data.attendance.filter(a=>a.day===date).map(a=>[a.student_id,a.status])))},[date,data.attendance]);useEffect(()=>{setTargetDrafts({})},[month]);
 async function mutate(table:string,row:Row){if(!db)return;setBusy(true);const{id,created_at,...values}=row;if(table==='students'){for(const key of ['phone','institution','level','guardian','fee','monthly_target','joined','notes'])if(values[key]==='')values[key]=null;if(!values.status)values.status='active'}if(table==='schedules'&&values.end_time==='')values.end_time=null;const res=id?await db.from(table).update(values).eq('id',id):await db.from(table).insert(values);setBusy(false);if(res.error){setMsg(res.error.message);return}setEditor(null);setMsg('Saved');await load()}
 async function saveMonthlyTarget(studentRow:Row,rawValue:string){
  if(!db)return;
@@ -237,7 +296,7 @@ async function toggleAttendance(studentRow:Row,checked:boolean){
  if(!db)return;
  const existing=data.salary_tracker.find(r=>r.student_id===studentRow.id&&Number(r.year)===salaryYear&&Number(r.month)===monthNumber);
  const nextStatus=existing?.status==='paid'?'unpaid':'paid';
- if(nextStatus==='unpaid'&&!confirm(t('Mark this month unpaid? The amount will be removed from income totals.')))return;
+ if(nextStatus==='unpaid'&&!confirm(t('Remove this payment mark? The amount will be removed from income totals.')))return;
  let amount=Number(studentRow.fee||0);
  if(nextStatus==='paid'&&(!Number.isFinite(amount)||amount<=0)){
   const entered=window.prompt(t('Enter amount received for this month'));
@@ -257,7 +316,7 @@ async function uploadPersonalFile(){
  if(!db||!selectedFile)return;
  const displayName=fileNameDraft.trim();
  if(!displayName){setMsg('Enter a display name for the file');return}
- if(selectedFile.size>50*1024*1024){setMsg('Maximum file size is 50 MB.');return}
+ if(selectedFile.size>50*1024*1024){setMsg('Maximum file size is 50 MB on the current Supabase Free plan.');return}
  const safeOriginal=selectedFile.name.replace(/[^a-zA-Z0-9._-]+/g,'_').slice(-120)||'uploaded-file';
  const storagePath=`${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safeOriginal}`;
  setBusy(true);
@@ -266,6 +325,23 @@ async function uploadPersonalFile(){
  const saved=await db.from('personal_files').insert({display_name:displayName,original_name:selectedFile.name,storage_path:storagePath,content_type:selectedFile.type||null,size_bytes:selectedFile.size});
  if(saved.error){await db.storage.from('admin-personal-files').remove([storagePath]);setBusy(false);setMsg(saved.error.message);return}
  setBusy(false);setSelectedFile(null);setFileNameDraft('');setFileInputKey(v=>v+1);setMsg('File uploaded');await load();
+}
+async function openPersonalFile(fileRow:Row){
+ if(!db)return;
+ setPreviewFile(fileRow);setPreviewUrl('');setPreviewText('');setPreviewError('');setPreviewLoading(true);
+ try{
+  const result=await db.storage.from('admin-personal-files').createSignedUrl(fileRow.storage_path,600);
+  if(result.error||!result.data?.signedUrl)throw new Error(result.error?.message||'Could not create a secure preview link.');
+  const signedUrl=result.data.signedUrl;
+  setPreviewUrl(signedUrl);
+  if(filePreviewKind(fileRow)==='text'){
+   if(Number(fileRow.size_bytes||0)>5*1024*1024)throw new Error('Text preview is limited to 5 MB. Use Open in New Tab or Download.');
+   const response=await fetch(signedUrl);
+   if(!response.ok)throw new Error('Could not load the text preview.');
+   setPreviewText(await response.text());
+  }
+ }catch(error){setPreviewError(error instanceof Error?error.message:'Preview could not be opened.')}
+ finally{setPreviewLoading(false)}
 }
 async function downloadPersonalFile(fileRow:Row){
  if(!db)return;
@@ -283,7 +359,50 @@ async function deletePersonalFile(fileRow:Row){
  const deleted=await db.from('personal_files').delete().eq('id',fileRow.id);
  setBusy(false);
  if(deleted.error){setMsg(deleted.error.message);return}
- setMsg('File deleted');await load();
+ if(previewFile?.id===fileRow.id){setPreviewFile(null);setPreviewUrl('');setPreviewText('')}setMsg('File deleted');await load();
+}
+async function setSalaryTrackerHidden(studentRow:Row,hidden:boolean){
+ if(!db)return;
+ const action=hidden?'Remove this student from Salary Tracker? Previous paid income will remain in totals.':'Restore this student to Salary Tracker?';
+ if(!confirm(t(action)))return;
+ const result=await db.from('students').update({salary_tracker_hidden:hidden}).eq('id',studentRow.id);
+ if(result.error){setMsg(result.error.message);return}
+ setMsg(hidden?'Student removed from Salary Tracker':'Student restored to Salary Tracker');await load();
+}
+async function saveIncomeAdjustment(){
+ if(!db)return;
+ const amount=Number(adjustmentDraft.amount);
+ const year=Number(adjustmentDraft.year),monthNumber=Number(adjustmentDraft.month);
+ const note=adjustmentDraft.note.trim();
+ if(!Number.isInteger(year)||year<2000||year>2100||!Number.isInteger(monthNumber)||monthNumber<1||monthNumber>12){setMsg('Enter a valid month and year');return}
+ if(!Number.isFinite(amount)||amount===0){setMsg('Adjustment amount must be a non-zero number');return}
+ if(!note){setMsg('Enter a reason for this adjustment');return}
+ const payload={year,month:monthNumber,amount,note};
+ setBusy(true);
+ const result=adjustmentDraft.id
+  ?await db.from('income_adjustments').update({...payload,updated_at:new Date().toISOString()}).eq('id',adjustmentDraft.id)
+  :await db.from('income_adjustments').insert(payload);
+ setBusy(false);
+ if(result.error){setMsg(result.error.message);return}
+ setAdjustmentDraft({year:salaryYear,month:Number(today().slice(5,7)),amount:'',note:''});
+ setMsg('Income adjustment saved');await load();
+}
+async function deleteIncomeAdjustment(row:Row){
+ if(!db||!confirm(t('Delete this income adjustment? The monthly total will be recalculated.')))return;
+ const result=await db.from('income_adjustments').delete().eq('id',row.id);
+ if(result.error){setMsg(result.error.message);return}
+ if(adjustmentDraft.id===row.id)setAdjustmentDraft({year:salaryYear,month:Number(today().slice(5,7)),amount:'',note:''});
+ setMsg('Income adjustment deleted');await load();
+}
+async function clearAllHistory(){
+ if(!db||(!data.activity_logs.length&&!data.audit_events.length))return;
+ const confirmation=window.prompt(t('Type DELETE ALL HISTORY to permanently clear History and Audit Trail.'));
+ if(confirmation!=='DELETE ALL HISTORY')return;
+ setBusy(true);
+ const result=await db.rpc('clear_all_history');
+ setBusy(false);
+ if(result.error){setMsg(result.error.message);return}
+ setSelected([]);setTrash(false);setMsg('All history permanently deleted');await load();
 }
 async function history(op:string){if(!db||!selected.length||!confirm(t('Confirm action?'))||(op==='purge'&&!confirm(t('Permanently delete')+'?')))return;const r=await db.rpc('manage_history',{ids:selected,operation:op});setMsg(r.error?r.error.message:'Saved');setSelected([]);await load()}
 function csv(table:string){const rows=data[table];if(!rows.length)return;const keys=Object.keys(rows[0]);const exportHeader=(k:string)=>k==='level'||k==='class_name'?'Class':k;const escape=(v:any)=>'"'+String(v??'').replace(/^[=+@\-]/,"'$&").replaceAll('"','""')+'"';const dateKeys=['day','joined','paid_date','cycle_start_date','archived_at','created_at','marked_at'];const dateTimeKeys=['marked_at'];const content=[keys.map(exportHeader).join(','),...rows.map(r=>keys.map(k=>escape(dateTimeKeys.includes(k)&&r[k]?formatDateTime(r[k]):dateKeys.includes(k)&&r[k]?formatDate(r[k]):r[k])).join(','))].join('\n');const url=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=table+'.csv';a.click();URL.revokeObjectURL(url)}
@@ -309,15 +428,19 @@ const displaySnapshot=(value:Row|null)=>{if(!value)return value;const copy={...v
  const salaryYearRows=data.salary_tracker.filter(r=>Number(r.year)===salaryYear);
  const paidSalaryRows=salaryYearRows.filter(r=>r.status==='paid');
  const paidMonthCount=paidSalaryRows.length;
- const totalMonthSlots=data.students.reduce((sum,s)=>{const applicable=monthNames.filter((_,i)=>monthApplies(s,i+1,salaryYear)).length;const recorded=salaryYearRows.filter(r=>r.student_id===s.id).length;return sum+(Number(s.fee||0)>0?applicable:recorded)},0);
- const unpaidMonthCount=Math.max(0,totalMonthSlots-paidMonthCount);
- const totalCollected=paidSalaryRows.reduce((sum,r)=>sum+Number(r.amount||0),0);
- const monthlyIncomeRows=monthNames.map((name,index)=>({name,month:index+1,total:salaryYearRows.filter(r=>r.status==='paid'&&Number(r.month)===index+1).reduce((sum,r)=>sum+Number(r.amount||0),0)}));
- const maxMonthlyIncome=Math.max(1,...monthlyIncomeRows.map(r=>r.total));
+ const salaryTrackerStudents=data.students.filter(s=>!s.salary_tracker_hidden);
+ const hiddenSalaryStudents=data.students.filter(s=>Boolean(s.salary_tracker_hidden));
+ const salaryYearAdjustments=data.income_adjustments.filter(r=>Number(r.year)===salaryYear);
+ const totalTuitionIncome=paidSalaryRows.reduce((sum,r)=>sum+Number(r.amount||0),0);
+ const totalAdjustments=salaryYearAdjustments.reduce((sum,r)=>sum+Number(r.amount||0),0);
+ const totalCollected=totalTuitionIncome+totalAdjustments;
+ const monthlyIncomeRows=monthNames.map((name,index)=>{const monthNumber=index+1;const tuition=salaryYearRows.filter(r=>r.status==='paid'&&Number(r.month)===monthNumber).reduce((sum,r)=>sum+Number(r.amount||0),0);const adjustments=salaryYearAdjustments.filter(r=>Number(r.month)===monthNumber).reduce((sum,r)=>sum+Number(r.amount||0),0);return {name,month:monthNumber,tuition,adjustments,total:tuition+adjustments}});
+ const maxMonthlyIncome=Math.max(1,...monthlyIncomeRows.map(r=>Math.abs(r.total)));
+ const adjustmentRows=salaryYearAdjustments.sort((a,b)=>Number(b.month)-Number(a.month)||String(b.created_at).localeCompare(String(a.created_at)));
  const salaryAlerts:{student:Row,month:number,monthName:string,progress:ReturnType<typeof monthlyCompletionFor>}[]=[];
  const currentYear=Number(today().slice(0,4)),currentMonth=Number(today().slice(5,7));
  if(salaryYear<=currentYear){
-  active.forEach(studentRow=>{
+  active.filter(studentRow=>!studentRow.salary_tracker_hidden).forEach(studentRow=>{
    monthNames.forEach((monthName,index)=>{
     const monthNumber=index+1;
     if(salaryYear===currentYear&&monthNumber>currentMonth)return;
@@ -330,9 +453,13 @@ const displaySnapshot=(value:Row|null)=>{if(!value)return value;const copy={...v
   });
  }
 
+ const previewKind=previewFile?filePreviewKind(previewFile):'unsupported';
+ const officeEmbedUrl=previewUrl?`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(previewUrl)}`:'';
+ const officeTabUrl=previewUrl?`https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(previewUrl)}`:'';
+ const visibleTeachingResources=teachingResources.filter(tool=>(resourceCategory==='All Tools'||tool.subjects.includes(resourceCategory as any))&&`${tool.name} ${tool.subtitle} ${tool.description} ${tool.subjects.join(' ')}`.toLowerCase().includes(resourceSearch.toLowerCase()));
  const attendanceReport=(rows:Row[])=> <div className="stats">{['present','absent','late'].map(s=><div key={s}><small>{t(s)}</small><strong>{rows.filter(r=>r.status===s).length}</strong></div>)}<div><small>{t('Average attendance')}</small><strong>{pct(rows).toFixed(1)}%</strong></div></div>;
 if(!ready)return <main className="login">{t('Loading…')}</main>;if(!auth)return <main className="login"><Brand href="/" className="login-brand"/><div className="controls">{switches}</div><h1>{t('Admin login')}</h1>{!db&&<p>{t('Database not configured')}</p>}<form onSubmit={async e=>{e.preventDefault();if(!db)return;const f=new FormData(e.currentTarget);if(String(f.get('username')).trim().toLowerCase()!=='afran'){setMsg('Invalid login');return}const r=await db.auth.signInWithPassword({email:'afran@admin.invalid',password:String(f.get('password'))});if(r.error){setMsg(r.error.message);return}await check()}}><label>{t('Username')}<input name="username" required autoComplete="username"/></label><label>{t('Password')}<input name="password" type="password" required autoComplete="current-password"/></label><button disabled={!db}>{t('Login')}</button></form><p role="status">{t(msg)}</p></main>;
-return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{['Overview','Students','Attendance','Schedule','Daily Teaching Hours','Salary Tracker','Personal Files','History','Settings'].map(p=><button key={p} className={p===page?'selected':'plain'} onClick={()=>{setPage(p);setEditor(null);setDetail(null);setMsg('');setSelected([])}}>{t(p)}</button>)}<button className="plain" onClick={async()=>{await db?.auth.signOut();setAuth(false)}}>{t('Logout')}</button></aside><main className="workspace"><div className="top"><h1>{t(page)}</h1><div className="controls">{switches}</div></div><p role="status">{t(msg)} {busy?t('Loading…'):''}</p>
+return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{['Overview','Students','Attendance','Schedule','Daily Teaching Hours','Salary Tracker','Personal Files','Teaching Resources','History','Settings'].map(p=><button key={p} className={p===page?'selected':'plain'} onClick={()=>{setPage(p);setEditor(null);setDetail(null);setMsg('');setSelected([])}}>{t(p)}</button>)}<button className="plain" onClick={async()=>{await db?.auth.signOut();setAuth(false)}}>{t('Logout')}</button></aside><main className="workspace"><div className="top"><h1>{t(page)}</h1><div className="controls">{switches}</div></div><p role="status">{t(msg)} {busy?t('Loading…'):''}</p>
 {page==='Overview'&&<>
  <section className="overview-current-count">
   <div><small>{t('Current students')}</small><strong>{active.length}</strong><span>{t('Currently active students')}</span></div>
@@ -384,7 +511,7 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
   <button className="outline" onClick={()=>csv('attendance')}>{t('Export CSV')}</button>
  </div>
  <div className="attendance-tick-list">
-  {data.students.filter(s=>s.status==='active'||marks[s.id]).map(s=>{
+  {data.students.filter(s=>s.status==='active').map(s=>{
    const attendanceRecord=data.attendance.find(a=>a.student_id===s.id&&a.day===date);
    const isChecked=['present','late'].includes(marks[s.id]||attendanceRecord?.status||'');
    const savedAt=attendanceRecord?.marked_at||(['present','late'].includes(attendanceRecord?.status)?attendanceRecord?.created_at:null);
@@ -418,11 +545,11 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
  </section>
 </>}
 {page==='Schedule'&&<>
- <div className="controls"><button onClick={()=>setEditor({table:'schedules',row:{day:date,start_time:'',end_time:'',mode:'offline',class_name:'9'}})}>{t('Add schedule')}</button><button className="outline" onClick={()=>csv('schedules')}>{t('Export CSV')}</button><input type="date" lang="en-US" value={date} onChange={e=>setDate(e.target.value)}/><small className="date-format-hint">{formatDate(date)}</small><select value={period} onChange={e=>setPeriod(e.target.value)}>{['Daily','Weekly','Monthly'].map(s=><option key={s} value={s}>{t(s)}</option>)}</select></div>
+ <div className="controls"><button onClick={()=>setEditor({table:'schedules',row:{day:date,start_time:'',end_time:'',student_id:'',class_name:'',subject:'',mode:'offline'}})}>{t('Add schedule')}</button><button className="outline" onClick={()=>csv('schedules')}>{t('Export CSV')}</button><input type="date" lang="en-US" value={date} onChange={e=>setDate(e.target.value)}/><small className="date-format-hint">{formatDate(date)}</small><select value={period} onChange={e=>setPeriod(e.target.value)}>{['Daily','Weekly','Monthly'].map(s=><option key={s} value={s}>{t(s)}</option>)}</select></div>
  {period==='Monthly'&&<div className="calendar">{Array.from({length:new Date(Number(date.slice(0,4)),Number(date.slice(5,7)),0).getDate()},(_,i)=>{const d=date.slice(0,7)+'-'+String(i+1).padStart(2,'0');return <button className="outline" key={d} onClick={()=>{setDate(d);setPeriod('Daily')}}>{i+1}<small>{data.schedules.filter(s=>s.day===d).length}</small></button>})}</div>}
  <div className="table-wrap"><table><thead><tr>{['day','start_time','end_time','name','class_name','subject','mode','Duration','status','Action'].map(s=><th key={s}>{t(scheduleHeaderLabels[s]||s)}</th>)}</tr></thead><tbody>
  {data.schedules.filter(s=>period==='Daily'?s.day===date:period==='Monthly'?s.day.startsWith(date.slice(0,7)):s.day>=date&&((Date.parse(s.day)-Date.parse(date))/86400000)<7).sort((a,b)=>(a.day+a.start_time).localeCompare(b.day+b.start_time)).map(s=>{const mins=scheduleMinutes(s);const finished=completedSchedule(s);const state=finished?'Completed':s.end_time?'Upcoming':t('No end time');return <tr key={s.id}>
-  <td>{formatDate(s.day)}</td><td>{String(s.start_time||'').slice(0,5)}</td><td>{s.end_time?String(s.end_time).slice(0,5):'—'}</td><td>{student(s.student_id)}</td><td>{t(s.class_name)}</td><td>{t(s.subject)}</td><td>{t(s.mode)}</td><td>{mins?formatHours(mins):'—'}</td><td>{t(state)}</td>
+  <td>{formatDate(s.day)}</td><td>{String(s.start_time||'').slice(0,5)}</td><td>{s.end_time?String(s.end_time).slice(0,5):'—'}</td><td>{student(s.student_id)}</td><td>{t(s.class_name||'Not assigned')}</td><td>{t(s.subject)}</td><td>{t(s.mode)}</td><td>{mins?formatHours(mins):'—'}</td><td>{t(state)}</td>
   <td><button className="plain" onClick={()=>setEditor({table:'schedules',row:{...s}})}>{t('Edit')}</button><button className="plain" onClick={async()=>{if(confirm(t('Confirm action?'))){const r=await db!.from('schedules').delete().eq('id',s.id);setMsg(r.error?r.error.message:'Saved');await load()}}}>{t('Delete')}</button></td>
  </tr>})}
  </tbody></table></div>
@@ -453,8 +580,9 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
 </>}
 {page==='Salary Tracker'&&<>
  <div className="salary-toolbar">
-  <label>{t('Year')}<input type="number" min="2020" max="2100" value={salaryYear} onChange={e=>setSalaryYear(Number(e.target.value)||Number(today().slice(0,4)))}/></label>
+  <label>{t('Year')}<input type="number" min="2020" max="2100" value={salaryYear} onChange={e=>{const year=Number(e.target.value)||Number(today().slice(0,4));setSalaryYear(year);setAdjustmentDraft(v=>({...v,year}))}}/></label>
   <button className="outline" onClick={()=>csv('salary_tracker')}>{t('Export CSV')}</button>
+  <button className="outline" onClick={()=>csv('income_adjustments')}>{t('Export Adjustments')}</button>
  </div>
  {salaryAlerts.length>0&&<section className="salary-alert-panel" role="status">
   <div className="salary-alert-heading"><span className="salary-alert-icon">!</span><div><h2>{t('Tuition completed — salary due')}</h2><p>{t('These students have completed their monthly teaching target. Please record their tuition payment.')}</p></div></div>
@@ -463,48 +591,72 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
    <button onClick={()=>void toggleSalary(alert.student,alert.month)}>{t('Mark paid')}</button>
   </div>)}</div>
  </section>}
- <div className="stats salary-summary">
+ <div className="stats salary-summary salary-summary-two">
   <div><small>{t('Paid Months')}</small><strong>{paidMonthCount}</strong></div>
-  <div><small>{t('Unpaid Months')}</small><strong>{unpaidMonthCount}</strong></div>
-  <div><small>{t('Annual Income')}</small><strong>৳{totalCollected.toLocaleString('en-BD')}</strong></div>
+  <div><small>{t('Annual Income')}</small><strong>{totalCollected<0?`-৳${Math.abs(totalCollected).toLocaleString('en-BD')}`:`৳${totalCollected.toLocaleString('en-BD')}`}</strong></div>
  </div>
  <section className="income-panel">
-  <div className="chart-heading"><div><h2>{t('Monthly Income')}</h2><p>{t('Income by month')} · {salaryYear}</p></div><strong>৳{totalCollected.toLocaleString('en-BD')}</strong></div>
+  <div className="chart-heading"><div><h2>{t('Monthly Income')}</h2><p>{t('Income by month')} · {salaryYear}</p></div><strong>{totalCollected<0?`-৳${Math.abs(totalCollected).toLocaleString('en-BD')}`:`৳${totalCollected.toLocaleString('en-BD')}`}</strong></div>
   <div className="income-chart">{monthlyIncomeRows.map(r=><div className="income-bar-wrap" key={r.month}>
-   <span className="income-bar-value">{r.total?`৳${r.total.toLocaleString('en-BD')}`:'—'}</span>
-   <div className="income-bar-track"><span className="income-bar" style={{height:`${r.total?Math.max(4,r.total/maxMonthlyIncome*100):0}%`}}/></div>
+   <span className="income-bar-value">{r.total?(r.total<0?`-৳${Math.abs(r.total).toLocaleString('en-BD')}`:`৳${r.total.toLocaleString('en-BD')}`):'—'}</span>
+   <div className="income-bar-track"><span className={`income-bar ${r.total<0?'negative':''}`} style={{height:`${r.total?Math.max(4,Math.abs(r.total)/maxMonthlyIncome*100):0}%`}}/></div>
    <small>{t(r.name).slice(0,3)}</small>
   </div>)}</div>
  </section>
- <div className="table-wrap"><table><thead><tr><th>{t('Month')}</th><th>{t('Total Income')}</th><th>{t('Paid Students')}</th></tr></thead><tbody>
- {monthlyIncomeRows.map(r=><tr key={r.month}><td>{t(r.name)}</td><td>৳{r.total.toLocaleString('en-BD')}</td><td>{salaryYearRows.filter(x=>x.status==='paid'&&Number(x.month)===r.month).length}</td></tr>)}
+ <div className="table-wrap"><table><thead><tr><th>{t('Month')}</th><th>{t('Tuition Income')}</th><th>{t('Adjustment')}</th><th>{t('Total Income')}</th><th>{t('Paid Students')}</th></tr></thead><tbody>
+ {monthlyIncomeRows.map(r=><tr key={r.month}><td>{t(r.name)}</td><td>৳{r.tuition.toLocaleString('en-BD')}</td><td>{r.adjustments<0?'-':r.adjustments>0?'+':''}৳{Math.abs(r.adjustments).toLocaleString('en-BD')}</td><td><strong>{r.total<0?`-৳${Math.abs(r.total).toLocaleString('en-BD')}`:`৳${r.total.toLocaleString('en-BD')}`}</strong></td><td>{salaryYearRows.filter(x=>x.status==='paid'&&Number(x.month)===r.month).length}</td></tr>)}
  </tbody></table></div>
+
+ <section className="income-adjustment-panel">
+  <div className="income-adjustment-heading"><div><h2>{t(adjustmentDraft.id?'Edit adjustment':'Income Adjustments')}</h2><p>{t('Add a positive or negative correction. The original student payment records remain unchanged.')}</p></div></div>
+  <form className="income-adjustment-form" onSubmit={e=>{e.preventDefault();void saveIncomeAdjustment()}}>
+   <label>{t('Year')}<input type="number" min="2000" max="2100" value={adjustmentDraft.year} onChange={e=>setAdjustmentDraft(v=>({...v,year:Number(e.target.value)}))}/></label>
+   <label>{t('Month')}<select value={adjustmentDraft.month} onChange={e=>setAdjustmentDraft(v=>({...v,month:Number(e.target.value)}))}>{monthNames.map((name,index)=><option key={name} value={index+1}>{t(name)}</option>)}</select></label>
+   <label>{t('Adjustment amount')}<input type="number" step="0.01" value={adjustmentDraft.amount} placeholder="+500 or -200" onChange={e=>setAdjustmentDraft(v=>({...v,amount:e.target.value}))}/></label>
+   <label className="adjustment-note-field">{t('Reason / Note')}<input type="text" value={adjustmentDraft.note} placeholder={t('Explain why this correction is needed')} onChange={e=>setAdjustmentDraft(v=>({...v,note:e.target.value}))}/></label>
+   <div className="income-adjustment-actions"><button disabled={busy}>{t(adjustmentDraft.id?'Save changes':'Add adjustment')}</button>{adjustmentDraft.id&&<button type="button" className="outline" onClick={()=>setAdjustmentDraft({year:salaryYear,month:Number(today().slice(5,7)),amount:'',note:''})}>{t('Cancel')}</button>}</div>
+  </form>
+  <div className="income-adjustment-list">
+   <h3>{t('Saved adjustments')} · {salaryYear}</h3>
+   {adjustmentRows.map(row=><article className="income-adjustment-row" key={row.id}>
+    <div><strong>{t(monthNames[Number(row.month)-1])} {row.year} · {Number(row.amount)>0?'+':''}৳{Number(row.amount).toLocaleString('en-BD')}</strong><small>{row.note}</small><span>{formatDateTime(row.created_at)}</span></div>
+    <div><button className="plain" onClick={()=>setAdjustmentDraft({id:row.id,year:Number(row.year),month:Number(row.month),amount:String(row.amount),note:row.note})}>{t('Edit')}</button><button className="plain danger-text" onClick={()=>void deleteIncomeAdjustment(row)}>{t('Delete adjustment')}</button></div>
+   </article>)}
+   {!adjustmentRows.length&&<p>{t('No adjustments for this year')}</p>}
+  </div>
+ </section>
+
+ <p className="salary-month-hint">{t("Blank months are available to record a payment.")}</p>
  <div className="salary-list">
-  {data.students.map(s=>{
+  {salaryTrackerStudents.map(s=>{
    const entries=data.salary_tracker.filter(r=>r.student_id===s.id&&Number(r.year)===salaryYear);
    const paidForStudent=entries.filter(r=>r.status==='paid').length;
    const applicableMonths=monthNames.filter((_,i)=>monthApplies(s,i+1,salaryYear)).length;
    const studentIncome=entries.filter(r=>r.status==='paid').reduce((sum,r)=>sum+Number(r.amount||0),0);
    return <article className="salary-student" key={s.id}>
     <div className="salary-student-head">
-     <div><h3>{s.name}</h3><p>{t(s.level)} · {t('Monthly Fee')}: {s.fee===null||s.fee===undefined||s.fee===''?t('Fee not set'):`৳${Number(s.fee).toLocaleString('en-BD')}`}</p></div>
-     <span className="salary-progress">{paidForStudent}/{applicableMonths} {t('Paid Months')} · ৳{studentIncome.toLocaleString('en-BD')}</span>
+     <div><h3>{s.name}</h3><p>{t(s.level||'')} · {t('Monthly Fee')}: {s.fee===null||s.fee===undefined||s.fee===''?t('Fee not set'):`৳${Number(s.fee).toLocaleString('en-BD')}`}</p></div>
+     <div className="salary-student-actions"><span className="salary-progress">{paidForStudent}/{applicableMonths} {t('Paid Months')} · ৳{studentIncome.toLocaleString('en-BD')}</span><button className="plain danger-text" onClick={()=>void setSalaryTrackerHidden(s,true)}>{t('Remove from Salary Tracker')}</button></div>
     </div>
     <div className="salary-month-grid">
      {monthNames.map((monthLabel,index)=>{
       const record=entries.find(r=>Number(r.month)===index+1);
       const isApplicable=monthApplies(s,index+1,salaryYear);
       const isPaid=record?.status==='paid';
-      return <button type="button" key={monthLabel} className={`salary-month ${!isApplicable?'not-applicable':isPaid?'paid':'unpaid'}`} onClick={()=>void toggleSalary(s,index+1)} disabled={busy||!isApplicable} aria-pressed={isPaid} title={`${t(monthLabel)} · ${t(!isApplicable?'Not started':isPaid?'Paid':'Unpaid')}`}>
-       <span>{t(monthLabel)}</span><strong>{t(!isApplicable?'Not started':isPaid?'Paid':'Unpaid')}</strong>
+      return <button type="button" key={monthLabel} className={`salary-month ${!isApplicable?'not-applicable':isPaid?'paid':'available'}`} onClick={()=>void toggleSalary(s,index+1)} disabled={busy||!isApplicable} aria-pressed={isPaid} title={`${t(monthLabel)} · ${t(!isApplicable?'Not started':isPaid?'Paid':'Click to record payment')}`}>
+       <span>{t(monthLabel)}</span>{isPaid?<strong>{t('Paid')}</strong>:<strong className="salary-month-empty-label">{isApplicable?'':t('Not started')}</strong>}
        {isApplicable&&isPaid&&<small>৳{Number(record?.amount||0).toLocaleString('en-BD')} · {record?.paid_date?formatDate(record.paid_date):''}</small>}
       </button>;
      })}
     </div>
    </article>;
   })}
-  {!data.students.length&&<p>{t('No records')}</p>}
+  {!salaryTrackerStudents.length&&<p>{t('No records')}</p>}
  </div>
+ <section className="hidden-salary-section">
+  <button className="outline" onClick={()=>setShowHiddenSalaryStudents(v=>!v)}>{t(showHiddenSalaryStudents?'Hide hidden students':'Show hidden students')} ({hiddenSalaryStudents.length})</button>
+  {showHiddenSalaryStudents&&<div className="hidden-salary-list">{hiddenSalaryStudents.map(s=><div className="hidden-salary-row" key={s.id}><strong>{s.name}</strong><span>{t('Previous paid income remains included in totals.')}</span><button className="plain" onClick={()=>void setSalaryTrackerHidden(s,false)}>{t('Restore to Salary Tracker')}</button></div>)}</div>}
+ </section>
 </>}
 {page==='Personal Files'&&<>
  <section className="personal-files-upload">
@@ -512,23 +664,71 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
   <label>{t('Display name')}<input type="text" value={fileNameDraft} placeholder={t('File name')} onChange={e=>setFileNameDraft(e.target.value)}/></label>
   <label>{t('Choose file')}<input key={fileInputKey} type="file" onChange={e=>{const picked=e.currentTarget.files?.[0]||null;setSelectedFile(picked);if(picked)setFileNameDraft(current=>current.trim()?current:(picked.name.replace(/\.[^.]+$/,'')||picked.name))}}/></label>
   {selectedFile&&<p className="selected-file-note">{selectedFile.name} · {formatFileSize(selectedFile.size)}</p>}
-  <div className="personal-files-upload-actions"><small>{t('Maximum file size is 50 MB.')}</small><button disabled={!selectedFile||!fileNameDraft.trim()||busy} onClick={()=>void uploadPersonalFile()}>{busy?t('Loading…'):t('Upload')}</button></div>
+  <div className="personal-files-upload-actions"><small>{t('Maximum file size is 50 MB on the current Supabase Free plan. A larger limit requires a plan upgrade.')}</small><button disabled={!selectedFile||!fileNameDraft.trim()||busy} onClick={()=>void uploadPersonalFile()}>{busy?t('Loading…'):t('Upload')}</button></div>
  </section>
  <section className="personal-file-library">
   <div className="overview-section-heading"><h2>{t('Personal Files')}</h2><span>{data.personal_files.length} {t('Files')}</span></div>
   <div className="personal-file-list">
    {data.personal_files.map(file=><article className="personal-file-row" key={file.id}>
     <span className="personal-file-icon-mark" aria-hidden="true">▤</span>
-    <div className="personal-file-details"><strong>{file.display_name}</strong><small>{file.original_name}</small><span>{formatFileSize(Number(file.size_bytes||0))} · {formatDateTime(file.created_at)}</span></div>
-    <div className="personal-file-actions"><button className="plain" onClick={()=>void downloadPersonalFile(file)}>{t('Download')}</button><button className="plain danger-text" disabled={busy} onClick={()=>void deletePersonalFile(file)}>{t('Delete file')}</button></div>
+    <div className="personal-file-details"><button type="button" className="plain file-name-preview" onClick={()=>void openPersonalFile(file)}>{file.display_name}</button><small>{file.original_name}</small><span>{formatFileSize(Number(file.size_bytes||0))} · {formatDateTime(file.created_at)}</span></div>
+    <div className="personal-file-actions"><button className="plain" onClick={()=>void openPersonalFile(file)}>{t('Preview')}</button><button className="plain" onClick={()=>void downloadPersonalFile(file)}>{t('Download')}</button><button className="plain danger-text" disabled={busy} onClick={()=>void deletePersonalFile(file)}>{t('Delete file')}</button></div>
    </article>)}
    {!data.personal_files.length&&<p>{t('No files uploaded yet')}</p>}
   </div>
  </section>
 </>}
-{page==='History'&&<><div className="controls"><button className="outline" onClick={()=>{setTrash(!trash);setSelected([])}}>{t(trash?'History':'Trash')}</button><button disabled={!selected.length} onClick={()=>history(trash?'restore':'trash')}>{t(trash?'Restore':'Delete')}</button>{trash&&<button disabled={!selected.length} onClick={()=>history('purge')}>{t('Permanently delete')}</button>}</div>{data.activity_logs.filter(r=>Boolean(r.trashed_at)===trash).map(r=><details key={r.id}><summary><input type="checkbox" checked={selected.includes(r.id)} onChange={e=>setSelected(v=>e.target.checked?[...v,r.id]:v.filter(x=>x!==r.id))}/> {t(r.entity)} · {t(r.action)} · {r.current?.name||r.previous?.name||student(r.current?.student_id||r.previous?.student_id||'')} · {new Date(r.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</summary><p>{t('Previous')}</p><pre>{JSON.stringify(displaySnapshot(r.previous),null,2)}</pre><p>{t('New')}</p><pre>{JSON.stringify(displaySnapshot(r.current),null,2)}</pre></details>)}<h2>{t('Audit trail')}</h2>{data.audit_events.map(r=><p key={r.id}>{t(r.action)} · {r.record_id} · {new Date(r.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</p>)}</>}
+{page==='Teaching Resources'&&<>
+ <section className="teaching-resources-page">
+  <div className="teaching-resources-intro">
+   <div><span className="resource-eyebrow">{t('Teaching Resources')}</span><h2>{t('Teaching tools for your lessons')}</h2><p>{t('A curated collection of interactive tools, simulators and visual resources. Open any tool in a new tab when you need it during a lesson.')}</p></div>
+   <div className="resource-count"><strong>{visibleTeachingResources.length}</strong><span>/ {teachingResources.length} {t('Tools')}</span></div>
+  </div>
+  <div className="resource-toolbar">
+   <input type="search" value={resourceSearch} placeholder={t('Search resources')} onChange={e=>setResourceSearch(e.target.value)}/>
+   <div className="resource-category-filters" role="group" aria-label={t('Filter resources')}>
+    {teachingResourceCategories.map(category=><button type="button" key={category} className={resourceCategory===category?'selected':'outline'} onClick={()=>setResourceCategory(category)}>{t(category)}</button>)}
+   </div>
+  </div>
+  <div className="teaching-resource-grid">
+   {visibleTeachingResources.map(tool=><article className="teaching-resource-card" key={tool.id}>
+    <div className="teaching-resource-card-top">
+     <span className="teaching-resource-icon" aria-hidden="true">{tool.icon}</span>
+     <div className="teaching-resource-title"><h3>{tool.name}</h3><p>{t(tool.subtitle)}</p></div>
+    </div>
+    <p className="teaching-resource-description">{t(tool.description)}</p>
+    <div className="teaching-resource-tags">{tool.subjects.map(subject=><span key={subject}>{t(subject)}</span>)}</div>
+    <a className="btn teaching-resource-open" href={tool.url} target="_blank" rel="noopener noreferrer">{t('Open Tool')} <span aria-hidden="true">↗</span></a>
+   </article>)}
+   {!visibleTeachingResources.length&&<div className="resource-empty-state"><span>⌕</span><strong>{t('No matching tools')}</strong><p>{t('Try another subject or search term.')}</p></div>}
+  </div>
+ </section>
+</>}
+{page==='History'&&<><div className="controls history-toolbar"><button className="outline" onClick={()=>{setTrash(!trash);setSelected([])}}>{t(trash?'History':'Trash')}</button><button disabled={!selected.length} onClick={()=>history(trash?'restore':'trash')}>{t(trash?'Restore':'Delete')}</button>{trash&&<button disabled={!selected.length} onClick={()=>history('purge')}>{t('Permanently delete')}</button>}<button className="danger-button" disabled={busy||(!data.activity_logs.length&&!data.audit_events.length)} onClick={()=>void clearAllHistory()}>{t('Delete All History')}</button></div>{data.activity_logs.filter(r=>Boolean(r.trashed_at)===trash).map(r=><details key={r.id}><summary><input type="checkbox" checked={selected.includes(r.id)} onChange={e=>setSelected(v=>e.target.checked?[...v,r.id]:v.filter(x=>x!==r.id))}/> {t(r.entity)} · {t(r.action)} · {r.current?.name||r.previous?.name||student(r.current?.student_id||r.previous?.student_id||'')} · {new Date(r.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</summary><p>{t('Previous')}</p><pre>{JSON.stringify(displaySnapshot(r.previous),null,2)}</pre><p>{t('New')}</p><pre>{JSON.stringify(displaySnapshot(r.current),null,2)}</pre></details>)}<h2>{t('Audit trail')}</h2>{data.audit_events.map(r=><p key={r.id}>{t(r.action)} · {r.record_id} · {new Date(r.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</p>)}</>}
 {page==='Settings'&&<form onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const r=await db!.auth.updateUser({password:String(f.get('password'))});setMsg(r.error?r.error.message:'Saved')}}><h2>{t('Change password')}</h2><label>{t('New password')}<input type="password" name="password" minLength={10} required autoComplete="new-password"/></label><button>{t('Save')}</button></form>}
-{editor&&<div className="overlay"><form className="modal" onSubmit={e=>{e.preventDefault();const r={...editor.row};if(editor.table==='schedules'&&r.end_time&&r.start_time&&String(r.end_time).slice(0,5)<=String(r.start_time).slice(0,5)){setMsg('End Time must be later than Start Time');return}if(editor.table==='students'&&!r.subjects?.length){setMsg('Select');return}if(editor.table==='students'){for(const k of ['phone','institution','level','guardian','fee','monthly_target','joined','notes'])if(r[k]==='')r[k]=null;if(!r.status)r.status='active'}void mutate(editor.table,r)}}><h2>{t(editor.row.id?'Edit':editor.table==='students'?'Add student':'Add schedule')}</h2>{(editor.table==='students'?studentFields:scheduleFields).map(k=>{const v=editor.row[k]??'';const update=(value:any)=>setEditor(old=>old?{...old,row:{...old.row,[k]:value}}:null);const opts:Record<string,string[]>={level:classOptions,class_name:classOptions,status:['active','inactive'],mode:['online','offline'],subject:['Physics','Chemistry','Mathematics']};const isStudentForm=editor.table==='students';return <label key={k}>{t(formFieldLabels[k]||k)}{k==='subjects'?<div className="controls">{['Physics','Chemistry','Mathematics'].map(s=><label key={s}><input type="checkbox" checked={Array.isArray(v)&&v.includes(s)} onChange={e=>update(e.target.checked?[...(v||[]),s]:(v||[]).filter((x:string)=>x!==s))}/>{t(s)}</label>)}</div>:k==='student_id'?<select required value={v} onChange={e=>update(e.target.value)}><option value="">{t('Select')}</option>{data.students.filter(s=>s.status==='active'||s.id===v).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select>:opts[k]?<select required={!isStudentForm} value={v} onChange={e=>update(e.target.value)}><option value="">{t('Select')}</option>{[...opts[k],...(v&&!opts[k].includes(v)?[v]:[])].map(s=><option key={s} value={s}>{t(s)}</option>)}</select>:k==='notes'?<textarea value={v} onChange={e=>update(e.target.value)}/>:<input required={isStudentForm?k==='name':!['notes','location','end_time'].includes(k)} type={['day','joined'].includes(k)?'date':k.endsWith('_time')?'time':k==='fee'||k==='monthly_target'?'number':k==='phone'||k==='guardian'?'tel':'text'} min={k==='fee'?0:k==='monthly_target'?1:undefined} max={k==='monthly_target'?31:undefined} step={k==='fee'?'0.01':k==='monthly_target'?1:undefined} value={v} lang={['day','joined'].includes(k)?'en-US':undefined} onChange={e=>update(e.target.value)}/>}</label>})}<p role="status">{t(msg)}</p><div className="controls"><button disabled={busy}>{t('Save')}</button><button type="button" className="outline" onClick={()=>setEditor(null)}>{t('Cancel')}</button></div></form></div>}
+{previewFile&&<div className="overlay file-preview-overlay" onClick={()=>{setPreviewFile(null);setPreviewUrl('');setPreviewText('');setPreviewError('')}}>
+ <section className="file-preview-modal" onClick={e=>e.stopPropagation()}>
+  <header className="file-preview-header">
+   <div><h2>{t('Preview file')}</h2><strong>{previewFile.display_name}</strong><small>{previewFile.original_name} · {formatFileSize(Number(previewFile.size_bytes||0))}</small></div>
+   <button type="button" className="plain file-preview-close" aria-label="Close preview" onClick={()=>{setPreviewFile(null);setPreviewUrl('');setPreviewText('');setPreviewError('')}}>✕</button>
+  </header>
+  <div className="file-preview-actions">
+   <a className="btn outline" href={previewKind==='office'?officeTabUrl:previewUrl||undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!previewUrl}>{t('Open in New Tab')} ↗</a>
+   <button type="button" className="outline" onClick={()=>void downloadPersonalFile(previewFile)}>{t('Download')}</button>
+   {previewKind==='office'&&<small>{t('Office files are previewed using Microsoft Office Online. A temporary secure link is shared with the viewer for 10 minutes.')}</small>}
+  </div>
+  <div className="file-preview-content">
+   {previewLoading&&<div className="file-preview-message">{t('Loading…')}</div>}
+   {!previewLoading&&previewError&&<div className="file-preview-message file-preview-error">{previewError}</div>}
+   {!previewLoading&&!previewError&&previewKind==='image'&&previewUrl&&<img className="file-preview-image" src={previewUrl} alt={previewFile.display_name}/>}
+   {!previewLoading&&!previewError&&previewKind==='pdf'&&previewUrl&&<iframe className="file-preview-frame" src={previewUrl} title={previewFile.display_name}/>}
+   {!previewLoading&&!previewError&&previewKind==='office'&&previewUrl&&<iframe className="file-preview-frame" src={officeEmbedUrl} title={previewFile.display_name} allowFullScreen/>}
+   {!previewLoading&&!previewError&&previewKind==='text'&&<pre className="file-preview-text">{previewText}</pre>}
+   {!previewLoading&&!previewError&&previewKind==='unsupported'&&<div className="file-preview-message">{t('Preview is not available for this file type. You can try opening it in a new tab or download it.')}</div>}
+  </div>
+ </section>
+</div>}
+{editor&&<div className="overlay"><form className="modal" onSubmit={e=>{e.preventDefault();const r={...editor.row};if(editor.table==='schedules'&&r.end_time&&r.start_time&&String(r.end_time).slice(0,5)<=String(r.start_time).slice(0,5)){setMsg('End Time must be later than Start Time');return}if(editor.table==='students'&&!r.subjects?.length){setMsg('Select');return}if(editor.table==='students'){for(const k of ['phone','institution','level','guardian','fee','monthly_target','joined','notes'])if(r[k]==='')r[k]=null;if(!r.status)r.status='active'}void mutate(editor.table,r)}}><h2>{t(editor.row.id?'Edit':editor.table==='students'?'Add student':'Add schedule')}</h2>{(editor.table==='students'?studentFields:scheduleFields).map(k=>{const v=editor.row[k]??'';const update=(value:any)=>setEditor(old=>old?{...old,row:{...old.row,[k]:value}}:null);const opts:Record<string,string[]>={level:classOptions,status:['active','inactive'],mode:['online','offline']};const isStudentForm=editor.table==='students';const selectedStudent=!isStudentForm?data.students.find(s=>s.id===editor.row.student_id):undefined;const availableSubjects=Array.isArray(selectedStudent?.subjects)?selectedStudent.subjects:[];return <label key={k}>{t(formFieldLabels[k]||k)}{k==='subjects'?<div className="controls">{['Physics','Chemistry','Mathematics'].map(s=><label key={s}><input type="checkbox" checked={Array.isArray(v)&&v.includes(s)} onChange={e=>update(e.target.checked?[...(v||[]),s]:(v||[]).filter((x:string)=>x!==s))}/>{t(s)}</label>)}</div>:k==='student_id'?<select required value={v} onChange={e=>{const nextId=e.target.value;const nextStudent=data.students.find(s=>s.id===nextId);const nextSubjects=Array.isArray(nextStudent?.subjects)?nextStudent.subjects:[];setEditor(old=>old?{...old,row:{...old.row,student_id:nextId,class_name:nextStudent?.level||'',subject:nextSubjects.length===1?nextSubjects[0]:nextSubjects.includes(old.row.subject)?old.row.subject:''}}:null)}}><option value="">{t('Select')}</option>{data.students.filter(s=>s.status==='active'||s.id===v).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select>:k==='class_name'&&!isStudentForm?<><input className="auto-filled-field" type="text" value={selectedStudent?.level?t(selectedStudent.level):selectedStudent?t('Not assigned'):t('Select student first')} readOnly/><small className="schedule-auto-hint">{t('Class is filled from the student profile.')}</small></>:k==='subject'&&!isStudentForm?<><select required value={v} disabled={!selectedStudent||availableSubjects.length===0} onChange={e=>update(e.target.value)}><option value="">{t(availableSubjects.length?'Select subject':'No saved subjects')}</option>{availableSubjects.map((s:string)=><option key={s} value={s}>{t(s)}</option>)}{v&&!availableSubjects.includes(v)&&<option value={v}>{t(v)}</option>}</select>{availableSubjects.length>1&&<small className="schedule-auto-hint">{t('Choose from the student’s saved subjects.')}</small>}</>:opts[k]?<select required={!isStudentForm} value={v} onChange={e=>update(e.target.value)}><option value="">{t('Select')}</option>{[...opts[k],...(v&&!opts[k].includes(v)?[v]:[])].map(s=><option key={s} value={s}>{t(s)}</option>)}</select>:k==='notes'?<textarea value={v} onChange={e=>update(e.target.value)}/>:<input required={isStudentForm?k==='name':!['notes','location','end_time'].includes(k)} type={['day','joined'].includes(k)?'date':k.endsWith('_time')?'time':k==='fee'||k==='monthly_target'?'number':k==='phone'||k==='guardian'?'tel':'text'} min={k==='fee'?0:k==='monthly_target'?1:undefined} max={k==='monthly_target'?31:undefined} step={k==='fee'?'0.01':k==='monthly_target'?1:undefined} value={v} lang={['day','joined'].includes(k)?'en-US':undefined} onChange={e=>update(e.target.value)}/>}</label>})}<p role="status">{t(msg)}</p><div className="controls"><button disabled={busy}>{t('Save')}</button><button type="button" className="outline" onClick={()=>setEditor(null)}>{t('Cancel')}</button></div></form></div>}
 {detail&&<div className="overlay"><div className="modal"><h2>{detail.name}</h2>{studentFields.map(k=><p key={k}><strong>{t(formFieldLabels[k]||k)}:</strong> {k==='joined'?formatDate(detail[k]):Array.isArray(detail[k])?detail[k].map(t).join(', '):t(String(detail[k]??''))}</p>)}{attendanceReport(data.attendance.filter(a=>a.student_id===detail.id))}<h3>{t('Attendance')}</h3>{data.attendance.filter(a=>a.student_id===detail.id).map(a=><p key={a.id}>{formatDate(a.day)} · {t(a.status)}</p>)}<h3>{t('History')}</h3>{data.activity_logs.filter(a=>!a.trashed_at&&(a.record_id===detail.id||a.current?.student_id===detail.id||a.previous?.student_id===detail.id)).map(a=><p key={a.id}>{t(a.action)} · {t(a.entity)} · {new Date(a.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</p>)}<button onClick={()=>setDetail(null)}>{t('Cancel')}</button></div></div>}
 </main></div>}
 createRoot(document.getElementById('root')!).render(<App/>);
