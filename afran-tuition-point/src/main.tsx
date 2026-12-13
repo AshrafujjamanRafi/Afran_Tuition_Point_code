@@ -105,28 +105,24 @@ Object.assign(words,{
   'Explore the periodic table with element information and interactive views of properties, electron configurations, isotopes and compounds. Useful for comparing elements and teaching periodic trends.':'মৌলের তথ্য, ধর্ম, ইলেকট্রন বিন্যাস, আইসোটোপ ও যৌগের ইন্টারঅ্যাকটিভ ভিউসহ পর্যায় সারণি দেখো। মৌল তুলনা ও পর্যায়বৃত্ত ধর্ম শেখাতে উপযোগী।'
 ,
 
-  'Search resources':'রিসোর্স খুঁজুন','Filter resources':'রিসোর্স ফিল্টার করুন','Tools':'টুল','Try another subject or search term.':'অন্য বিষয় বা শব্দ দিয়ে খুঁজে দেখুন।'
-,
-
-  'Reset Entire Website':'সম্পূর্ণ ওয়েবসাইট রিসেট',
-  'This clears all student, attendance, schedule, salary and history records. Your admin account, password, website design, branding, Teaching Resources and uploaded Personal Files will remain.':'এতে শিক্ষার্থী, উপস্থিতি, সময়সূচি, Salary Tracker, Income Adjustments ও History মুছে যাবে। Admin Account, Password, Website Design, Teaching Resources ও আপলোড করা Personal Files থাকবে।',
+  'Search resources':'রিসোর্স খুঁজুন','Filter resources':'রিসোর্স ফিল্টার করুন','Tools':'টুল','Try another subject or search term.':'অন্য বিষয় বা শব্দ দিয়ে খুঁজে দেখুন।',
+  'Reset Salary Tracker':'Salary Tracker রিসেট',
+  'Clear all Salary Tracker payments and income corrections, then start the Salary Tracker again from zero.':'Salary Tracker-এর সব Payment ও Income Correction মুছে নতুনভাবে শুরু করুন।',
   'Will be cleared':'যা মুছে যাবে','Will remain':'যা থাকবে',
-  'Students, Attendance, Schedules, Teaching Hours, Salary Tracker, Income Adjustments, History and Audit Logs.':'শিক্ষার্থী, উপস্থিতি, সময়সূচি, পাঠদানের সময়, Salary Tracker, আয়ের সংশোধন, History ও Audit Logs।',
-  'Admin login, password, website design, branding, contact details, Teaching Resources and uploaded Personal Files.':'Admin Login, Password, Website Design, Branding, যোগাযোগের তথ্য, Teaching Resources ও আপলোড করা Personal Files।',
-  'Current admin password':'বর্তমান Admin Password','Enter your current admin password':'বর্তমান Admin Password লিখুন',
-  'Type RESET ALL to confirm':'নিশ্চিত করতে RESET ALL লিখুন',
-  'This action cannot be undone. The reset requires your current admin password and a fresh confirmation.':'এই কাজ আর Undo করা যাবে না। Reset করতে বর্তমান Admin Password ও নতুন করে Confirmation লাগবে।',
-  'Final confirmation: clear all student, attendance, schedule, salary and history data? Admin account, website design, Teaching Resources and uploaded Personal Files will remain.':'সব Student, Attendance, Schedule, Salary ও History Data মুছতে চান? Admin Account, Teaching Resources ও Personal Files থাকবে।',
+  'All paid and unpaid payment records, monthly and annual income totals, manual income adjustments, and Salary Tracker hidden/permanently removed states.':'সব Paid ও Unpaid Payment Record, মাসিক ও বার্ষিক আয়, Manual Income Adjustment এবং Salary Tracker-এর Hidden/Permanently Removed Status।',
+  'Student profiles and tuition fees, attendance, schedules, teaching hours, Personal Files, Teaching Resources, History and Admin account.':'Student Profile ও Tuition Fee, Attendance, Schedule, Teaching Hours, Personal Files, Teaching Resources, History এবং Admin Account।',
+  'Current admin password':'বর্তমান Admin Password',
   'Enter your current admin password.':'বর্তমান Admin Password লিখুন।',
-  'Type RESET ALL exactly to confirm.':'নিশ্চিত করতে হুবহু RESET ALL লিখুন।',
+  'Type RESET SALARY to confirm':'নিশ্চিত করতে RESET SALARY লিখুন',
+  'Final confirmation: reset all Salary Tracker payment records, income adjustments and hidden student settings? Student profiles, tuition fees, attendance, schedules and Personal Files will remain.':'Salary Tracker-এর সব Payment Record, Income Adjustment ও Hidden Student Status রিসেট করবেন? Student Profile, Tuition Fee, Attendance, Schedule ও Personal Files থাকবে।',
+  'Type RESET SALARY exactly to confirm.':'নিশ্চিত করতে হুবহু RESET SALARY লিখুন।',
   'Your admin session could not be verified. Please log in again.':'Admin Session যাচাই করা যায়নি। আবার Login করুন।',
   'The admin account has no email address for password verification.':'Password যাচাইয়ের জন্য Admin Account-এর Email পাওয়া যায়নি।',
   'Admin password is incorrect. Nothing was reset.':'Admin Password ভুল। কিছুই Reset করা হয়নি।',
   'Password verification returned a different account. Reset cancelled.':'Password যাচাইয়ে ভিন্ন Account পাওয়া গেছে। Reset বাতিল করা হয়েছে।',
-  'Could not list Personal Files:':'Personal Files তালিকা পাওয়া যায়নি:',
-  'Could not remove uploaded Personal Files:':'আপলোড করা Personal Files মুছতে পারেনি:',
-  'Website reset completed. Admin account, website design and Teaching Resources remain.':'Website Reset সম্পন্ন হয়েছে। Admin Account, Website Design ও Teaching Resources অক্ষত আছে।',
-  
+  'Salary Tracker reset failed.':'Salary Tracker Reset ব্যর্থ হয়েছে।',
+  'Salary Tracker reset completed:':'Salary Tracker Reset সম্পন্ন হয়েছে:',
+  'This cannot be undone. Student information and tuition fees are not changed.':'এই কাজ Undo করা যাবে না। Student Information ও Tuition Fee পরিবর্তন হবে না।'
 
 });
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const formatDate=(value:any)=>{if(!value)return '—';const raw=String(value).slice(0,10);const match=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);return match?`${match[2]}/${match[3]}/${match[1]}`:raw};const formatDateTime=(value:any)=>{if(!value)return '';const d=new Date(value);return new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',month:'2-digit',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(d).replace(',',' ·')};const formatFileSize=(bytes:number)=>bytes<1024?`${bytes} B`:bytes<1048576?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1048576).toFixed(1)} MB`;const fileExtension=(name:string)=>String(name||'').split('.').pop()?.toLowerCase()||'';
@@ -250,7 +246,7 @@ const completedSchedule=(row:Row)=>Boolean(row.end_time&&row.day&&Date.parse(`${
 
 const formFieldLabels:Record<string,string>={name:'Full Name',phone:'Phone Number',institution:'Institution',level:'Class',subjects:'Subjects',guardian:'Guardian Phone',fee:'Monthly Tuition Fee',monthly_target:'Monthly Class Target',joined:'Starting Date',notes:'Notes',status:'Status',day:'Date',start_time:'Start Time',end_time:'End Time',student_id:'Student',subject:'Subject',class_name:'Class',location:'Location',mode:'Mode'};
 const scheduleHeaderLabels:Record<string,string>={day:'Date',start_time:'Start Time',name:'Student',class_name:'Class',subject:'Subject',mode:'Mode',status:'Status',Action:'Action',end_time:'End Time'};
-function Admin({t,switches}:{t:(s:string)=>string,switches:React.ReactNode}){const[auth,setAuth]=useState(false),[ready,setReady]=useState(false),[page,setPage]=useState('Overview'),[data,setData]=useState<Record<string,Row[]>>({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]}),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[date,setDate]=useState(today()),[search,setSearch]=useState(''),[filter,setFilter]=useState('active'),[sort,setSort]=useState(false),[period,setPeriod]=useState('Daily'),[editor,setEditor]=useState<{table:string,row:Row}|null>(null),[detail,setDetail]=useState<Row|null>(null),[marks,setMarks]=useState<Record<string,string>>({}),[trash,setTrash]=useState(false),[selected,setSelected]=useState<string[]>([]),[month,setMonth]=useState(today().slice(0,7));const[salaryYear,setSalaryYear]=useState(Number(today().slice(0,4)));const[hoursPeriod,setHoursPeriod]=useState('Weekly'),[hoursAnchor,setHoursAnchor]=useState(today()),[targetDrafts,setTargetDrafts]=useState<Record<string,string>>({}),[selectedFile,setSelectedFile]=useState<File|null>(null),[fileNameDraft,setFileNameDraft]=useState(''),[fileInputKey,setFileInputKey]=useState(0),[previewFile,setPreviewFile]=useState<Row|null>(null),[previewUrl,setPreviewUrl]=useState(''),[previewLoading,setPreviewLoading]=useState(false),[previewError,setPreviewError]=useState(''),[previewText,setPreviewText]=useState(''),[adjustmentDraft,setAdjustmentDraft]=useState<{id?:string,year:number,month:number,amount:string,note:string}>({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''}),[showHiddenSalaryStudents,setShowHiddenSalaryStudents]=useState(false),[resourceSearch,setResourceSearch]=useState(''),[resourceCategory,setResourceCategory]=useState('All Tools'),[resetPassword,setResetPassword]=useState(''),[resetPhrase,setResetPhrase]=useState('');
+function Admin({t,switches}:{t:(s:string)=>string,switches:React.ReactNode}){const[auth,setAuth]=useState(false),[ready,setReady]=useState(false),[page,setPage]=useState('Overview'),[data,setData]=useState<Record<string,Row[]>>({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]}),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[date,setDate]=useState(today()),[search,setSearch]=useState(''),[filter,setFilter]=useState('active'),[sort,setSort]=useState(false),[period,setPeriod]=useState('Daily'),[editor,setEditor]=useState<{table:string,row:Row}|null>(null),[detail,setDetail]=useState<Row|null>(null),[marks,setMarks]=useState<Record<string,string>>({}),[trash,setTrash]=useState(false),[selected,setSelected]=useState<string[]>([]),[month,setMonth]=useState(today().slice(0,7));const[salaryYear,setSalaryYear]=useState(Number(today().slice(0,4)));const[hoursPeriod,setHoursPeriod]=useState('Weekly'),[hoursAnchor,setHoursAnchor]=useState(today()),[targetDrafts,setTargetDrafts]=useState<Record<string,string>>({}),[selectedFile,setSelectedFile]=useState<File|null>(null),[fileNameDraft,setFileNameDraft]=useState(''),[fileInputKey,setFileInputKey]=useState(0),[previewFile,setPreviewFile]=useState<Row|null>(null),[previewUrl,setPreviewUrl]=useState(''),[previewLoading,setPreviewLoading]=useState(false),[previewError,setPreviewError]=useState(''),[previewText,setPreviewText]=useState(''),[adjustmentDraft,setAdjustmentDraft]=useState<{id?:string,year:number,month:number,amount:string,note:string}>({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''}),[showHiddenSalaryStudents,setShowHiddenSalaryStudents]=useState(false),[resourceSearch,setResourceSearch]=useState(''),[resourceCategory,setResourceCategory]=useState('All Tools'),[salaryResetPassword,setSalaryResetPassword]=useState(''),[salaryResetPhrase,setSalaryResetPhrase]=useState('');
 async function check(){if(!db){setReady(true);return}const {data:s}=await db.auth.getSession();if(s.session){const {data:a}=await db.from('admin_users').select('id').eq('id',s.session.user.id).maybeSingle();setAuth(!!a)}else setAuth(false);setReady(true)}
 async function load(){if(!db)return;setBusy(true);try{const tables=Object.keys(data);const results=await Promise.all(tables.map(async x=>{const rows:Row[]=[];for(let offset=0;;offset+=500){const r=await db!.from(x).select('*').order('created_at',{ascending:false}).order('id').range(offset,offset+499);if(r.error)throw r.error;rows.push(...(r.data||[]));if((r.data||[]).length<500)break}return rows}));setData(Object.fromEntries(tables.map((x,i)=>[x,results[i]])))}catch(e){setMsg(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
 useEffect(()=>{void check();const sub=db?.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){setAuth(false);setPreviewFile(null);setPreviewUrl('');setPreviewText('');setData({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]})}});return()=>{sub?.data.subscription.unsubscribe()}},[]);useEffect(()=>{if(auth)void load()},[auth]);useEffect(()=>{setMarks(Object.fromEntries(data.attendance.filter(a=>a.day===date).map(a=>[a.student_id,a.status])))},[date,data.attendance]);useEffect(()=>{setTargetDrafts({})},[month]);
@@ -408,6 +404,36 @@ async function permanentlyRemoveHiddenSalaryStudent(studentRow:Row){
  setMsg('Student removed from the Salary Tracker hidden list. Other records are unchanged.');
  await load();
 }
+async function resetSalaryTracker(){
+ if(!db||busy)return;
+ if(!salaryResetPassword){setMsg('Enter your current admin password.');return}
+ if(salaryResetPhrase!=='RESET SALARY'){setMsg('Type RESET SALARY exactly to confirm.');return}
+ if(!window.confirm(t('Final confirmation: reset all Salary Tracker payment records, income adjustments and hidden student settings? Student profiles, tuition fees, attendance, schedules and Personal Files will remain.')))return;
+ setBusy(true);setMsg('');
+ try{
+  const current=await db.auth.getUser();
+  if(current.error||!current.data.user)throw new Error('Your admin session could not be verified. Please log in again.');
+  const email=current.data.user.email;
+  if(!email)throw new Error('The admin account has no email address for password verification.');
+  const reauth=await db.auth.signInWithPassword({email,password:salaryResetPassword});
+  if(reauth.error||!reauth.data.user)throw new Error('Admin password is incorrect. Nothing was reset.');
+  if(reauth.data.user.id!==current.data.user.id)throw new Error('Password verification returned a different account. Reset cancelled.');
+
+  const reset=await db.rpc('reset_salary_tracker',{p_confirmation:salaryResetPhrase});
+  if(reset.error)throw new Error(reset.error.message||'Salary Tracker reset failed.');
+  const counts=(reset.data||{}) as Row;
+  setSalaryResetPassword('');setSalaryResetPhrase('');
+  setShowHiddenSalaryStudents(false);
+  setSalaryYear(Number(today().slice(0,4)));
+  setAdjustmentDraft({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''});
+  setBusy(false);
+  await load();
+  setMsg(`Salary Tracker reset completed: ${Number(counts.payment_records_deleted||0)} payment records and ${Number(counts.income_adjustments_deleted||0)} income adjustments cleared. ${Number(counts.student_flags_reset||0)} students returned to the Salary Tracker list.`);
+ }catch(error){
+  setMsg(error instanceof Error?error.message:String(error));
+  setBusy(false);
+ }
+}
 async function saveIncomeAdjustment(){
  if(!db)return;
  const amount=Number(adjustmentDraft.amount);
@@ -442,41 +468,6 @@ async function clearAllHistory(){
  setBusy(false);
  if(result.error){setMsg(result.error.message);return}
  setSelected([]);setTrash(false);setMsg('All history permanently deleted');await load();
-}
-async function resetEntireWebsite(){
- if(!db||busy)return;
- if(!resetPassword){setMsg('Enter your current admin password.');return}
- if(resetPhrase!=='RESET ALL'){setMsg('Type RESET ALL exactly to confirm.');return}
- if(!window.confirm(t('Final confirmation: clear all student, attendance, schedule, salary and history data? Admin account, website design, Teaching Resources and uploaded Personal Files will remain.')))return;
- setBusy(true);setMsg('');
- try{
-  // Verify the current admin password again immediately before the reset.
-  const current=await db.auth.getUser();
-  if(current.error||!current.data.user)throw new Error('Your admin session could not be verified. Please log in again.');
-  const email=current.data.user.email;
-  if(!email)throw new Error('The admin account has no email address for password verification.');
-  const reauth=await db.auth.signInWithPassword({email,password:resetPassword});
-  if(reauth.error||!reauth.data.user)throw new Error('Admin password is incorrect. Nothing was reset.');
-  if(reauth.data.user.id!==current.data.user.id)throw new Error('Password verification returned a different account. Reset cancelled.');
-
-  // The database reset clears all salary/payment data and student records.
-  // Personal Files and their private Storage objects are intentionally preserved.
-  const reset=await db.rpc('reset_all_website_data',{p_confirmation:resetPhrase});
-  if(reset.error)throw new Error(reset.error.message||'The database reset failed.');
-  const counts=(reset.data||{}) as Row;
-  setResetPassword('');setResetPhrase('');
-  setSelected([]);setMarks({});setTargetDrafts({});setEditor(null);setDetail(null);
-  setPreviewFile(null);setPreviewUrl('');setPreviewText('');setPreviewError('');
-  setShowHiddenSalaryStudents(false);
-  setAdjustmentDraft({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''});
-  setPage('Overview');
-  setBusy(false);
-  await load();
-  setMsg(`Reset completed: ${Number(counts.students_deleted||0)} students, ${Number(counts.salary_records_deleted||0)} salary records and ${Number(counts.income_adjustments_deleted||0)} income adjustments cleared. ${Number(counts.personal_files_preserved||0)} Personal Files preserved.`);
- }catch(error){
-  setMsg(error instanceof Error?error.message:String(error));
-  setBusy(false);
- }
 }
 async function history(op:string){if(!db||!selected.length||!confirm(t('Confirm action?'))||(op==='purge'&&!confirm(t('Permanently delete')+'?')))return;const r=await db.rpc('manage_history',{ids:selected,operation:op});setMsg(r.error?r.error.message:'Saved');setSelected([]);await load()}
 function csv(table:string){const rows=data[table];if(!rows.length)return;const keys=Object.keys(rows[0]);const exportHeader=(k:string)=>k==='level'||k==='class_name'?'Class':k;const escape=(v:any)=>'"'+String(v??'').replace(/^[=+@\-]/,"'$&").replaceAll('"','""')+'"';const dateKeys=['day','joined','paid_date','cycle_start_date','archived_at','created_at','marked_at'];const dateTimeKeys=['marked_at'];const content=[keys.map(exportHeader).join(','),...rows.map(r=>keys.map(k=>escape(dateTimeKeys.includes(k)&&r[k]?formatDateTime(r[k]):dateKeys.includes(k)&&r[k]?formatDate(r[k]):r[k])).join(','))].join('\n');const url=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=table+'.csv';a.click();URL.revokeObjectURL(url)}
@@ -731,6 +722,17 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
   <button className="outline" onClick={()=>setShowHiddenSalaryStudents(v=>!v)}>{t(showHiddenSalaryStudents?'Hide hidden students':'Show hidden students')} ({hiddenSalaryStudents.length})</button>
   {showHiddenSalaryStudents&&<div className="hidden-salary-list">{hiddenSalaryStudents.map(s=><div className="hidden-salary-row" key={s.id}><strong>{s.name}</strong><span>{t('Previous paid income remains included in totals.')}</span><div className="hidden-salary-row-actions"><button className="plain" onClick={()=>void setSalaryTrackerHidden(s,false)}>{t('Restore to Salary Tracker')}</button><button className="plain danger-text" disabled={busy} onClick={()=>void permanentlyRemoveHiddenSalaryStudent(s)}>{t('Permanently Remove')}</button></div></div>)}</div>}
  </section>
+ <section className="salary-reset-panel">
+  <div className="salary-reset-heading"><span className="salary-reset-icon">↺</span><div><h2>{t('Reset Salary Tracker')}</h2><p>{t('Clear all Salary Tracker payments and income corrections, then start the Salary Tracker again from zero.')}</p></div></div>
+  <div className="salary-reset-scope">
+   <span><strong>{t('Will be cleared')}:</strong> {t('All paid and unpaid payment records, monthly and annual income totals, manual income adjustments, and Salary Tracker hidden/permanently removed states.')}</span>
+   <span><strong>{t('Will remain')}:</strong> {t('Student profiles and tuition fees, attendance, schedules, teaching hours, Personal Files, Teaching Resources, History and Admin account.')}</span>
+  </div>
+  <label>{t('Current admin password')}<input type="password" value={salaryResetPassword} autoComplete="current-password" onChange={e=>setSalaryResetPassword(e.target.value)} placeholder={t('Enter your current admin password')}/></label>
+  <label>{t('Type RESET SALARY to confirm')}<input type="text" value={salaryResetPhrase} autoComplete="off" onChange={e=>setSalaryResetPhrase(e.target.value)} placeholder="RESET SALARY"/></label>
+  <button type="button" className="danger-button salary-reset-button" disabled={busy||!salaryResetPassword||salaryResetPhrase!=='RESET SALARY'} onClick={()=>void resetSalaryTracker()}>{busy?t('Working…'):t('Reset Salary Tracker')}</button>
+  <small>{t('This cannot be undone. Student information and tuition fees are not changed.')}</small>
+ </section>
 </>}
 {page==='Personal Files'&&<>
  <section className="personal-files-upload">
@@ -779,20 +781,7 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
  </section>
 </>}
 {page==='History'&&<><div className="controls history-toolbar"><button className="outline" onClick={()=>{setTrash(!trash);setSelected([])}}>{t(trash?'History':'Trash')}</button><button disabled={!selected.length} onClick={()=>history(trash?'restore':'trash')}>{t(trash?'Restore':'Delete')}</button>{trash&&<button disabled={!selected.length} onClick={()=>history('purge')}>{t('Permanently delete')}</button>}<button className="danger-button" disabled={busy||(!data.activity_logs.length&&!data.audit_events.length)} onClick={()=>void clearAllHistory()}>{t('Delete All History')}</button></div>{data.activity_logs.filter(r=>Boolean(r.trashed_at)===trash).map(r=><details key={r.id}><summary><input type="checkbox" checked={selected.includes(r.id)} onChange={e=>setSelected(v=>e.target.checked?[...v,r.id]:v.filter(x=>x!==r.id))}/> {t(r.entity)} · {t(r.action)} · {r.current?.name||r.previous?.name||student(r.current?.student_id||r.previous?.student_id||'')} · {new Date(r.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</summary><p>{t('Previous')}</p><pre>{JSON.stringify(displaySnapshot(r.previous),null,2)}</pre><p>{t('New')}</p><pre>{JSON.stringify(displaySnapshot(r.current),null,2)}</pre></details>)}<h2>{t('Audit trail')}</h2>{data.audit_events.map(r=><p key={r.id}>{t(r.action)} · {r.record_id} · {new Date(r.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</p>)}</>}
-{page==='Settings'&&<>
- <form className="settings-password-form" onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const r=await db!.auth.updateUser({password:String(f.get('password'))});setMsg(r.error?r.error.message:'Saved')}}><h2>{t('Change password')}</h2><label>{t('New password')}<input type="password" name="password" minLength={10} required autoComplete="new-password"/></label><button>{t('Save')}</button></form>
- <section className="danger-zone">
-  <div className="danger-zone-heading"><span className="danger-zone-icon">!</span><div><h2>{t('Reset Entire Website')}</h2><p>{t('This clears all student, attendance, schedule, salary and history records. Your admin account, password, website design, branding, Teaching Resources and uploaded Personal Files will remain.')}</p></div></div>
-  <div className="danger-zone-list">
-   <span>{t('Will be cleared')}: {t('Students, Attendance, Schedules, Teaching Hours, Salary Tracker, Income Adjustments, History and Audit Logs.')}</span>
-   <span>{t('Will remain')}: {t('Admin login, password, website design, branding, contact details, Teaching Resources and uploaded Personal Files.')}</span>
-  </div>
-  <label>{t('Current admin password')}<input type="password" value={resetPassword} autoComplete="current-password" onChange={e=>setResetPassword(e.target.value)} placeholder={t('Enter your current admin password')}/></label>
-  <label>{t('Type RESET ALL to confirm')}<input type="text" value={resetPhrase} autoComplete="off" onChange={e=>setResetPhrase(e.target.value)} placeholder="RESET ALL"/></label>
-  <button type="button" className="danger-button reset-entire-website-button" disabled={busy||!resetPassword||resetPhrase!=='RESET ALL'} onClick={()=>void resetEntireWebsite()}>{busy?t('Working…'):t('Reset Entire Website')}</button>
-  <small>{t('This action cannot be undone. The reset requires your current admin password and a fresh confirmation.')}</small>
- </section>
-</>}
+{page==='Settings'&&<form onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const r=await db!.auth.updateUser({password:String(f.get('password'))});setMsg(r.error?r.error.message:'Saved')}}><h2>{t('Change password')}</h2><label>{t('New password')}<input type="password" name="password" minLength={10} required autoComplete="new-password"/></label><button>{t('Save')}</button></form>}
 {previewFile&&<div className="overlay file-preview-overlay" onClick={()=>{setPreviewFile(null);setPreviewUrl('');setPreviewText('');setPreviewError('')}}>
  <section className="file-preview-modal" onClick={e=>e.stopPropagation()}>
   <header className="file-preview-header">

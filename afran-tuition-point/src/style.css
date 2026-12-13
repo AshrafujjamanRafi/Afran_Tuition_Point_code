@@ -1339,22 +1339,23 @@ body{
  .hidden-salary-row-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}
 }
 
-/* Settings Danger Zone — full website reset */
-.danger-zone{margin:28px 0 34px;padding:22px;border:1px solid rgba(204,74,83,.42);border-left:4px solid #c94f59;border-radius:12px;background:linear-gradient(145deg,rgba(190,55,65,.075),var(--panel));display:grid;gap:15px}
-.danger-zone-heading{display:flex;align-items:flex-start;gap:12px}
-.danger-zone-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:rgba(190,55,65,.13);color:#d96b73;font-size:19px;font-weight:900}
-.danger-zone-heading h2{margin:0 0 6px;font-size:21px;color:#d96b73}
-.danger-zone-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.7;max-width:720px}
-.danger-zone-list{display:grid;gap:7px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface-gradient)}
-.danger-zone-list span{font-size:10px;color:var(--muted);line-height:1.55}
-.danger-zone>label{display:grid;gap:6px;max-width:560px;font-size:11px;font-weight:700;color:var(--ink)}
-.danger-zone>label input{width:100%}
-.reset-entire-website-button{width:max-content;min-width:210px;background:#b93845!important;border-color:#b93845!important;color:#fff!important}
-.reset-entire-website-button:hover{background:#a92f3b!important}
-.reset-entire-website-button:disabled{opacity:.4;cursor:not-allowed}
-.danger-zone>small{color:var(--muted);font-size:10px;line-height:1.5}
+/* Salary Tracker only reset — replaces the former whole-website Danger Zone */
+.salary-reset-panel{margin:30px 0 34px;padding:20px;border:1px solid rgba(204,74,83,.38);border-left:4px solid #c94f59;border-radius:12px;background:linear-gradient(145deg,rgba(190,55,65,.065),var(--panel));display:grid;gap:14px}
+.salary-reset-heading{display:flex;align-items:flex-start;gap:12px}
+.salary-reset-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:rgba(190,55,65,.12);color:#d96b73;font-size:23px;font-weight:800}
+.salary-reset-heading h2{margin:0 0 5px;font-size:20px;color:#d96b73}
+.salary-reset-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.65;max-width:700px}
+.salary-reset-scope{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface-gradient)}
+.salary-reset-scope span{font-size:10px;color:var(--muted);line-height:1.6}
+.salary-reset-scope strong{color:var(--ink)}
+.salary-reset-panel>label{display:grid;gap:6px;max-width:560px;font-size:11px;font-weight:700;color:var(--ink)}
+.salary-reset-panel>label input{width:100%}
+.salary-reset-button{width:max-content;min-width:210px;background:#b93845!important;border-color:#b93845!important;color:#fff!important}
+.salary-reset-button:hover{background:#a92f3b!important}
+.salary-reset-button:disabled{opacity:.4;cursor:not-allowed}
+.salary-reset-panel>small{color:var(--muted);font-size:10px;line-height:1.5}
 @media(max-width:600px){
- .danger-zone{padding:15px;border-radius:8px}
- .danger-zone-heading h2{font-size:18px}
- .reset-entire-website-button{width:100%}
+ .salary-reset-panel{padding:15px;border-radius:8px}
+ .salary-reset-heading h2{font-size:18px}
+ .salary-reset-button{width:100%}
 }
