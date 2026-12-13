@@ -1330,3 +1330,11 @@ body{
  .teaching-resource-title h3{font-size:14px}
  .teaching-resource-description{font-size:11px}
 }
+
+/* Salary Tracker hidden-list permanent removal action */
+.hidden-salary-row-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.hidden-salary-row-actions .danger-text{color:#d96b73!important}
+.hidden-salary-row-actions .danger-text:hover{color:#ef858c!important}
+@media(max-width:600px){
+ .hidden-salary-row-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}
+}

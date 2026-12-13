@@ -69,6 +69,10 @@ Object.assign(words,{
   'Restore this student to Salary Tracker?':'এই শিক্ষার্থীকে Salary Tracker-এ ফিরিয়ে আনবেন?',
   'Student removed from Salary Tracker':'শিক্ষার্থী Salary Tracker থেকে সরানো হয়েছে',
   'Student restored to Salary Tracker':'শিক্ষার্থী Salary Tracker-এ ফিরিয়ে আনা হয়েছে',
+  'Permanently Remove':'স্থায়ীভাবে সরান',
+  'Type REMOVE to permanently remove this student from the Salary Tracker hidden list. Their student profile, attendance, schedules and previous paid income will remain unchanged.':'Salary Tracker-এর Hidden List থেকে স্থায়ীভাবে সরাতে REMOVE লিখুন। Student Profile, Attendance, Schedule ও আগের Paid Income অপরিবর্তিত থাকবে।',
+  'Student removed from the Salary Tracker hidden list. Other records are unchanged.':'শিক্ষার্থীকে Salary Tracker-এর Hidden List থেকে সরানো হয়েছে। অন্য কোনো তথ্য পরিবর্তন হয়নি।',
+
   'Income adjustment saved':'আয়ের সংশোধন সংরক্ষিত হয়েছে','Income adjustment deleted':'আয়ের সংশোধন মুছে ফেলা হয়েছে',
   'Adjustment amount must be a non-zero number':'সংশোধনের পরিমাণ শূন্য ছাড়া অন্য সংখ্যা হতে হবে',
   'Enter a reason for this adjustment':'সংশোধনের কারণ লিখুন','Delete adjustment':'সংশোধন মুছুন',
@@ -369,6 +373,20 @@ async function setSalaryTrackerHidden(studentRow:Row,hidden:boolean){
  if(result.error){setMsg(result.error.message);return}
  setMsg(hidden?'Student removed from Salary Tracker':'Student restored to Salary Tracker');await load();
 }
+async function permanentlyRemoveHiddenSalaryStudent(studentRow:Row){
+ if(!db)return;
+ const confirmation=window.prompt(t('Type REMOVE to permanently remove this student from the Salary Tracker hidden list. Their student profile, attendance, schedules and previous paid income will remain unchanged.'));
+ if(confirmation!=='REMOVE')return;
+ setBusy(true);
+ const result=await db.from('students')
+  .update({salary_tracker_permanently_removed:true})
+  .eq('id',studentRow.id)
+  .eq('salary_tracker_hidden',true);
+ setBusy(false);
+ if(result.error){setMsg(result.error.message);return}
+ setMsg('Student removed from the Salary Tracker hidden list. Other records are unchanged.');
+ await load();
+}
 async function saveIncomeAdjustment(){
  if(!db)return;
  const amount=Number(adjustmentDraft.amount);
@@ -428,8 +446,8 @@ const displaySnapshot=(value:Row|null)=>{if(!value)return value;const copy={...v
  const salaryYearRows=data.salary_tracker.filter(r=>Number(r.year)===salaryYear);
  const paidSalaryRows=salaryYearRows.filter(r=>r.status==='paid');
  const paidMonthCount=paidSalaryRows.length;
- const salaryTrackerStudents=data.students.filter(s=>!s.salary_tracker_hidden);
- const hiddenSalaryStudents=data.students.filter(s=>Boolean(s.salary_tracker_hidden));
+ const salaryTrackerStudents=data.students.filter(s=>!s.salary_tracker_hidden&&!s.salary_tracker_permanently_removed);
+ const hiddenSalaryStudents=data.students.filter(s=>Boolean(s.salary_tracker_hidden)&&!s.salary_tracker_permanently_removed);
  const salaryYearAdjustments=data.income_adjustments.filter(r=>Number(r.year)===salaryYear);
  const totalTuitionIncome=paidSalaryRows.reduce((sum,r)=>sum+Number(r.amount||0),0);
  const totalAdjustments=salaryYearAdjustments.reduce((sum,r)=>sum+Number(r.amount||0),0);
@@ -440,7 +458,7 @@ const displaySnapshot=(value:Row|null)=>{if(!value)return value;const copy={...v
  const salaryAlerts:{student:Row,month:number,monthName:string,progress:ReturnType<typeof monthlyCompletionFor>}[]=[];
  const currentYear=Number(today().slice(0,4)),currentMonth=Number(today().slice(5,7));
  if(salaryYear<=currentYear){
-  active.filter(studentRow=>!studentRow.salary_tracker_hidden).forEach(studentRow=>{
+  active.filter(studentRow=>!studentRow.salary_tracker_hidden&&!studentRow.salary_tracker_permanently_removed).forEach(studentRow=>{
    monthNames.forEach((monthName,index)=>{
     const monthNumber=index+1;
     if(salaryYear===currentYear&&monthNumber>currentMonth)return;
@@ -655,7 +673,7 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
  </div>
  <section className="hidden-salary-section">
   <button className="outline" onClick={()=>setShowHiddenSalaryStudents(v=>!v)}>{t(showHiddenSalaryStudents?'Hide hidden students':'Show hidden students')} ({hiddenSalaryStudents.length})</button>
-  {showHiddenSalaryStudents&&<div className="hidden-salary-list">{hiddenSalaryStudents.map(s=><div className="hidden-salary-row" key={s.id}><strong>{s.name}</strong><span>{t('Previous paid income remains included in totals.')}</span><button className="plain" onClick={()=>void setSalaryTrackerHidden(s,false)}>{t('Restore to Salary Tracker')}</button></div>)}</div>}
+  {showHiddenSalaryStudents&&<div className="hidden-salary-list">{hiddenSalaryStudents.map(s=><div className="hidden-salary-row" key={s.id}><strong>{s.name}</strong><span>{t('Previous paid income remains included in totals.')}</span><div className="hidden-salary-row-actions"><button className="plain" onClick={()=>void setSalaryTrackerHidden(s,false)}>{t('Restore to Salary Tracker')}</button><button className="plain danger-text" disabled={busy} onClick={()=>void permanentlyRemoveHiddenSalaryStudent(s)}>{t('Permanently Remove')}</button></div></div>)}</div>}
  </section>
 </>}
 {page==='Personal Files'&&<>
