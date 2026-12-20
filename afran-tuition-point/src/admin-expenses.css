@@ -1,0 +1,73 @@
+/* Personal expenses use the admin palette in both themes. */
+@media(min-width:901px){
+  .admin aside{overflow-y:auto}
+  .admin aside>button{flex-shrink:0}
+}
+.expenses{max-width:1080px;margin:22px 0 40px;min-width:0}
+.expense-form{
+  display:grid;grid-template-columns:160px minmax(140px,1fr) minmax(115px,.5fr) auto;
+  align-items:end;padding:20px;gap:14px;border:1px solid var(--line);
+  background:var(--surface-gradient);border-radius:12px
+}
+.expense-form label{min-width:0}
+.expense-form input{height:44px;font-size:14px;font-weight:500}
+.expense-form button{height:44px;font-size:13px;white-space:nowrap}
+.expense-form button span{font-size:18px;line-height:1}
+.expenses :is(button,input):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.expense-feedback{display:flex;align-items:center;gap:8px;min-height:38px;font-size:13px}
+.expense-feedback .plain{margin-left:auto;color:var(--accent)}
+.expenses [role=alert],.expense-list .plain{color:#ff939c}
+[data-theme=light] .expenses [role=alert],[data-theme=light] .expense-list .plain{color:#a62236}
+.expense-error{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.expense-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.expense-total{
+  display:flex;flex-direction:column;gap:5px;align-items:start;text-align:left;
+  padding:19px 20px;border-radius:12px;background:var(--panel);color:var(--muted);
+  border:1px solid var(--line);font-size:13px;font-weight:700;min-width:0;box-shadow:none
+}
+.expense-total[aria-pressed=true]{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+.expense-total:hover{border-color:var(--accent);box-shadow:none;transform:none}
+.expense-total strong{
+  color:var(--ink);font-size:clamp(21px,2.3vw,31px);font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;overflow-wrap:anywhere;max-width:100%
+}
+.expense-total small,.expense-heading span,.expense-list time{font-size:12px;font-weight:500;color:var(--muted)}
+.expense-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0 14px}
+.expense-heading h2{margin:0}
+.expense-list,.expense-empty{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.expense-empty{text-align:center;color:var(--muted);padding:30px 12px;font-size:14px}
+.expense-list li{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;padding:14px 16px 14px 20px}
+.expense-list li+li{border-top:1px solid var(--line)}
+.expense-list strong{font-size:15px;overflow-wrap:anywhere}
+.expense-list time{display:block;font-size:11px}
+.expense-list b{font-size:16px;font-variant-numeric:tabular-nums}
+.expense-list .plain{font-size:12px;min-height:40px;box-shadow:none}
+.expense-list .plain:hover{background:var(--panel-2)}
+@media(max-width:1080px){
+  .expense-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:670px){
+  .expenses{margin-top:16px}
+  .expense-form{padding:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px}
+  .expense-form label:nth-child(2){grid-column:1/-1;grid-row:1}
+  .expense-form button{grid-column:1/-1}
+  .expense-form input{font-size:16px;padding:8px;max-width:100%}
+  .expense-form input[type=date]{font-size:13px}
+  .expense-feedback{min-height:34px;font-size:12px}
+  .expense-totals{grid-template-columns:1fr;gap:8px}
+  .expense-total{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px 14px;gap:3px 8px;border-radius:9px}
+  .expense-total strong{grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-size:20px}
+  .expense-total small{font-size:11px}
+  .expense-heading{margin:23px 0 12px}
+  .expenses .expense-heading h2{margin:0}
+  .expense-list li{gap:8px;padding:10px 9px 10px 14px;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto}
+  .expense-list strong,.expense-list b{font-size:14px}
+  .expense-list b{overflow-wrap:anywhere;text-align:right}
+  .expense-list .plain{font-size:11px;padding:8px 6px}
+}
+@media(max-width:370px){
+  .expense-form{grid-template-columns:minmax(0,1fr)}
+  .expense-list li{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+  .expense-list b{grid-row:2;grid-column:1;text-align:left}
+  .expense-list button{grid-column:2;grid-row:1/3}
+}
