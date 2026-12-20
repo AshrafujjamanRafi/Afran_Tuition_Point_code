@@ -1,6 +1,7 @@
-import React,{useEffect,useState} from 'react';import{createRoot}from'react-dom/client';import{createClient}from'@supabase/supabase-js';import './style.css';import {attendancePercentage,hasAttendanceTick} from './logic.mjs';
+import React,{useEffect,useState} from 'react';import{createRoot}from'react-dom/client';import{createClient}from'@supabase/supabase-js';import './style.css';import {attendancePercentage, isTicked, MINUTES_PER_TICK, shiftIsoDay, teachingReport} from './logic.mjs';
+import {Schedule, type Task, type Change} from './Schedule';
 const env=import.meta.env;const db=env.VITE_SUPABASE_URL&&env.VITE_SUPABASE_ANON_KEY?createClient(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_ANON_KEY):null;
-type Row=Record<string,any>;type Lang='en'|'bn';const words:Record<string,string>={Home:'হোম',About:'পরিচিতি',Teaching:'পাঠদান',Achievements:'অর্জন',Contact:'যোগাযোগ','Book Your Tuition':'টিউশনের জন্য যোগাযোগ করুন','Afran Islam Torun':'আফরান ইসলাম তরুণ','Civil Engineering, CUET':'পুরকৌশল, চুয়েট','Building strong foundations through quality education.':'মানসম্মত শিক্ষায় মজবুত ভিত্তি গড়ি।','Available for both online and offline classes.':'অনলাইন ও অফলাইন উভয় মাধ্যমে পাঠদান।','Class 9–10':'নবম–দশম শ্রেণি',HSC:'এইচএসসি',Physics:'পদার্থবিজ্ঞান',Chemistry:'রসায়ন',Mathematics:'গণিত','Current institution':'বর্তমান শিক্ষাপ্রতিষ্ঠান','Admission selection':'ভর্তির জন্য নির্বাচিত','Call now':'ফোন করুন','Facebook profile':'ফেসবুক প্রোফাইল','Send inquiry':'যোগাযোগ করুন','Admin login':'অ্যাডমিন লগইন',Overview:'সংক্ষিপ্ত বিবরণ',Students:'শিক্ষার্থী',Attendance:'উপস্থিতি',Schedule:'সময়সূচি',History:'ইতিহাস',Settings:'সেটিংস',Logout:'লগআউট',Username:'ব্যবহারকারীর নাম',Password:'পাসওয়ার্ড',Login:'লগইন',Save:'সংরক্ষণ',Cancel:'বাতিল',Edit:'সম্পাদনা',Details:'বিস্তারিত',Search:'খুঁজুন',All:'সব',active:'সক্রিয়',inactive:'নিষ্ক্রিয়',present:'উপস্থিত',absent:'অনুপস্থিত',late:'বিলম্বিত',online:'অনলাইন',offline:'অফলাইন',name:'নাম',phone:'ফোন',institution:'প্রতিষ্ঠান',level:'শ্রেণি',subjects:'বিষয়',guardian:'অভিভাবকের ফোন',fee:'মাসিক ফি',joined:'যোগদানের তারিখ',notes:'মন্তব্য',status:'অবস্থা',day:'তারিখ',student_id:'শিক্ষার্থী',start_time:'শুরুর সময়',subject:'বিষয়',location:'স্থান',mode:'মাধ্যম','Add student':'শিক্ষার্থী যোগ করুন','Add schedule':'সময়সূচি যোগ করুন','Export CSV':'সিএসভি রপ্তানি','No records':'কোনো রেকর্ড নেই','Loading…':'লোড হচ্ছে…','Saved':'সংরক্ষিত','Delete':'মুছুন','Trash':'ট্র্যাশ','Restore':'পুনরুদ্ধার','Permanently delete':'স্থায়ীভাবে মুছুন','Confirm action?':'নিশ্চিত করবেন?', 'Total students':'মোট শিক্ষার্থী','Active students':'সক্রিয় শিক্ষার্থী','Total classes':'মোট ক্লাস','Today’s tuitions':'আজকের টিউশন','Today’s present':'আজ উপস্থিত','Today’s absent':'আজ অনুপস্থিত','Average attendance':'গড় উপস্থিতি','Monthly report':'মাসিক প্রতিবেদন','Overall report':'সামগ্রিক প্রতিবেদন','Change password':'পাসওয়ার্ড পরিবর্তন','New password':'নতুন পাসওয়ার্ড','Daily':'দৈনিক','Weekly':'সাপ্তাহিক','Monthly':'মাসিক','Upcoming':'আসন্ন','Started':'শুরু হয়েছে','Invalid login':'ভুল লগইন','Database not configured':'ডেটাবেস কনফিগার করা হয়নি','An error occurred':'একটি ত্রুটি ঘটেছে','Select':'নির্বাচন করুন','Sort by name':'নাম অনুযায়ী সাজান','Audit trail':'অডিট রেকর্ড','Previous':'আগের তথ্য','New':'নতুন তথ্য','Action':'কার্যক্রম','Date':'তারিখ','Record':'রেকর্ড','All rights reserved.':'সর্বস্বত্ব সংরক্ষিত।','Poshu Hospital Road, Gafargaon, Mymensingh, Bangladesh':'পশু হাসপাতাল রোড, গফরগাঁও, ময়মনসিংহ, বাংলাদেশ','A focused approach to science and mathematics.':'বিজ্ঞান ও গণিতে মনোযোগী পাঠদান।','I study Civil Engineering at CUET and am committed to helping students understand Physics, Chemistry and Mathematics through clear, structured learning.':'আমি চুয়েটে পুরকৌশল অধ্যয়ন করছি। সুস্পষ্ট ও ধারাবাহিক পাঠদানের মাধ্যমে শিক্ষার্থীদের পদার্থবিজ্ঞান, রসায়ন ও গণিত বুঝতে সহায়তা করতে প্রতিশ্রুতিবদ্ধ।','Selected for admission at KUET, MIST and BUTEX.':'কুয়েট, এমআইএসটি ও বুটেক্সে ভর্তির জন্য নির্বাচিত।','Education / 01':'শিক্ষা / ০১','Academic journey / 02':'শিক্ষাজীবন / ০২','Subjects / 03':'বিষয় / ০৩','Get in touch / 04':'যোগাযোগ / ০৪',INSERT:'যোগ',UPDATE:'পরিবর্তন',DELETE:'মুছে ফেলা',students:'শিক্ষার্থী',attendance:'উপস্থিতি',schedules:'সময়সূচি',trash:'ট্র্যাশে পাঠানো',restore:'পুনরুদ্ধার',purge:'স্থায়ীভাবে মোছা','9':'৯','10':'১০',
+type Row=Record<string,any>;type Lang='en'|'bn';const words:Record<string,string>={Home:'হোম',About:'পরিচিতি',Teaching:'পাঠদান',Achievements:'অর্জন',Contact:'যোগাযোগ','Book Your Tuition':'টিউশনের জন্য যোগাযোগ করুন','Afran Islam Torun':'আফরান ইসলাম তরুণ','Civil Engineering, CUET':'পুরকৌশল, চুয়েট','Building strong foundations through quality education.':'মানসম্মত শিক্ষায় মজবুত ভিত্তি গড়ি।','Available for both online and offline classes.':'অনলাইন ও অফলাইন উভয় মাধ্যমে পাঠদান।','Class 9–10':'নবম–দশম শ্রেণি',HSC:'এইচএসসি',Physics:'পদার্থবিজ্ঞান',Chemistry:'রসায়ন',Mathematics:'গণিত','Current institution':'বর্তমান শিক্ষাপ্রতিষ্ঠান','Admission selection':'ভর্তির জন্য নির্বাচিত','Call now':'ফোন করুন','Facebook profile':'ফেসবুক প্রোফাইল','Send inquiry':'যোগাযোগ করুন','Admin login':'অ্যাডমিন লগইন',Overview:'সংক্ষিপ্ত বিবরণ',Students:'শিক্ষার্থী',Attendance:'উপস্থিতি',Schedule:'সময়সূচি',History:'ইতিহাস',Settings:'সেটিংস',Logout:'লগআউট',Username:'ব্যবহারকারীর নাম',Password:'পাসওয়ার্ড',Login:'লগইন',Save:'সংরক্ষণ',Cancel:'বাতিল',Edit:'সম্পাদনা',Details:'বিস্তারিত',Search:'খুঁজুন',All:'সব',active:'সক্রিয়',inactive:'নিষ্ক্রিয়',present:'উপস্থিত',absent:'অনুপস্থিত',late:'বিলম্বিত',online:'অনলাইন',offline:'অফলাইন',name:'নাম',phone:'ফোন',institution:'প্রতিষ্ঠান',level:'শ্রেণি',subjects:'বিষয়',guardian:'অভিভাবকের ফোন',fee:'মাসিক ফি',joined:'যোগদানের তারিখ',notes:'মন্তব্য',status:'অবস্থা',day:'তারিখ',student_id:'শিক্ষার্থী',start_time:'শুরুর সময়',subject:'বিষয়',location:'স্থান',mode:'মাধ্যম','Add student':'শিক্ষার্থী যোগ করুন','Export CSV':'সিএসভি রপ্তানি','No records':'কোনো রেকর্ড নেই','Loading…':'লোড হচ্ছে…','Saved':'সংরক্ষিত','Delete':'মুছুন','Trash':'ট্র্যাশ','Restore':'পুনরুদ্ধার','Permanently delete':'স্থায়ীভাবে মুছুন','Confirm action?':'নিশ্চিত করবেন?', 'Total students':'মোট শিক্ষার্থী','Active students':'সক্রিয় শিক্ষার্থী','Total classes':'মোট ক্লাস','Today’s tuitions':'আজকের টিউশন','Today’s present':'আজ উপস্থিত','Today’s absent':'আজ অনুপস্থিত','Average attendance':'গড় উপস্থিতি','Monthly report':'মাসিক প্রতিবেদন','Overall report':'সামগ্রিক প্রতিবেদন','Change password':'পাসওয়ার্ড পরিবর্তন','New password':'নতুন পাসওয়ার্ড','Daily':'দৈনিক','Weekly':'সাপ্তাহিক','Monthly':'মাসিক','Upcoming':'আসন্ন','Started':'শুরু হয়েছে','Invalid login':'ভুল লগইন','Database not configured':'ডেটাবেস কনফিগার করা হয়নি','An error occurred':'একটি ত্রুটি ঘটেছে','Select':'নির্বাচন করুন','Sort by name':'নাম অনুযায়ী সাজান','Audit trail':'অডিট রেকর্ড','Previous':'আগের তথ্য','New':'নতুন তথ্য','Action':'কার্যক্রম','Date':'তারিখ','Record':'রেকর্ড','All rights reserved.':'সর্বস্বত্ব সংরক্ষিত।','Poshu Hospital Road, Gafargaon, Mymensingh, Bangladesh':'পশু হাসপাতাল রোড, গফরগাঁও, ময়মনসিংহ, বাংলাদেশ','A focused approach to science and mathematics.':'বিজ্ঞান ও গণিতে মনোযোগী পাঠদান।','I study Civil Engineering at CUET and am committed to helping students understand Physics, Chemistry and Mathematics through clear, structured learning.':'আমি চুয়েটে পুরকৌশল অধ্যয়ন করছি। সুস্পষ্ট ও ধারাবাহিক পাঠদানের মাধ্যমে শিক্ষার্থীদের পদার্থবিজ্ঞান, রসায়ন ও গণিত বুঝতে সহায়তা করতে প্রতিশ্রুতিবদ্ধ।','Selected for admission at KUET, MIST and BUTEX.':'কুয়েট, এমআইএসটি ও বুটেক্সে ভর্তির জন্য নির্বাচিত।','Education / 01':'শিক্ষা / ০১','Academic journey / 02':'শিক্ষাজীবন / ০২','Subjects / 03':'বিষয় / ০৩','Get in touch / 04':'যোগাযোগ / ০৪',INSERT:'যোগ',UPDATE:'পরিবর্তন',DELETE:'মুছে ফেলা',students:'শিক্ষার্থী',attendance:'উপস্থিতি',schedules:'সময়সূচি',trash:'ট্র্যাশে পাঠানো',restore:'পুনরুদ্ধার',purge:'স্থায়ীভাবে মোছা','9':'৯','10':'১০',
 'Explore Classes':'ক্লাসগুলো দেখুন','HSC 1st Year':'এইচএসসি প্রথম বর্ষ','HSC 2nd Year':'এইচএসসি দ্বিতীয় বর্ষ',
 'Build a strong foundation.':'মজবুত ভিত্তি গড়ে তুলুন।','Choose your class.':'আপনার ক্লাস বেছে নিন।',
 'Clarity in learning.':'শেখায় স্বচ্ছতা।','Confidence in progress.':'অগ্রগতিতে আত্মবিশ্বাস।',
@@ -12,7 +13,7 @@ type Row=Record<string,any>;type Lang='en'|'bn';const words:Record<string,string
 'Gafargaon, Mymensingh':'গফরগাঁও, ময়মনসিংহ','Full Name':'পূর্ণ নাম','Phone Number':'ফোন নম্বর',
 'Institution':'প্রতিষ্ঠান','Class':'শ্রেণি','Subjects':'বিষয়','Guardian Phone':'অভিভাবকের ফোন',
 'Monthly Tuition Fee':'মাসিক টিউশন ফি','Joining Date':'ভর্তির তারিখ',
-'Start Time':'শুরুর সময়','Student':'শিক্ষার্থী','Subject':'বিষয়','Location':'স্থান','Mode':'মাধ্যম','Notes':'মন্তব্য','Status':'অবস্থা'};
+'Student':'শিক্ষার্থী','Subject':'বিষয়','Location':'স্থান','Mode':'মাধ্যম','Notes':'মন্তব্য','Status':'অবস্থা'};
 Object.assign(words,{
   'Classes':'ক্লাসসমূহ','Our Classes':'আমাদের ক্লাসসমূহ','Book a Class':'ক্লাস বুক করুন','View Classes':'ক্লাস দেখুন',
   'Building strong foundations through quality education':'মানসম্মত শিক্ষায় মজবুত ভিত্তি গড়ে তুলি',
@@ -32,22 +33,22 @@ Object.assign(words,{
   'September':'সেপ্টেম্বর','October':'অক্টোবর','November':'নভেম্বর','December':'ডিসেম্বর',
   'Daily Teaching Hours':'দৈনিক পাঠদানের সময়','Teaching Hours':'পাঠদানের সময়',
   'Total Hours':'মোট ঘণ্টা','Recorded Hours':'রেকর্ডকৃত সময়','Hours by period':'সময় অনুযায়ী পাঠদান',
-  'Date':'তারিখ','End Time':'শেষের সময়','Start Time':'শুরুর সময়','Duration':'সময়কাল',
-  'No end time':'শেষের সময় দেওয়া হয়নি','Scheduled':'নির্ধারিত','Completed':'সম্পন্ন','Attendance not ticked':'উপস্থিতির টিক দেওয়া হয়নি',
+  'Date':'তারিখ','Duration':'সময়কাল',
+  'Scheduled':'নির্ধারিত','Completed':'সম্পন্ন',
   'Monthly Class Target':'মাসিক ক্লাসের লক্ষ্য','Required Days':'নির্ধারিত দিন',
   'Completed Days':'সম্পন্ন ক্লাস','Completion':'সম্পন্নের হার','Month Completed':'মাসের লক্ষ্য পূরণ',
   'Set monthly target':'মাসিক লক্ষ্য নির্ধারণ','Target saved':'লক্ষ্য সংরক্ষিত হয়েছে',
   'Archive student? Past attendance, schedules and salary history will be preserved.':'শিক্ষার্থীকে তালিকা থেকে সরাবেন? আগের উপস্থিতি, সময়সূচি ও বেতনের ইতিহাস সংরক্ষিত থাকবে।',
   'Student archived':'শিক্ষার্থী আর্কাইভ করা হয়েছে','Student restored':'শিক্ষার্থী পুনরায় সক্রিয় করা হয়েছে',
   'Archive':'আর্কাইভ','Archived':'আর্কাইভ করা','Restore student':'শিক্ষার্থী ফিরিয়ে আনুন',
-  'Monthly Income':'মাসিক আয়','Income by month':'মাসভিত্তিক আয়','Annual Income':'বার্ষিক আয়','Month':'মাস','Total Income':'মোট আয়','Paid Students':'পরিশোধিত শিক্ষার্থী','Daily Records':'দৈনিক রেকর্ড','Recorded Classes':'রেকর্ডকৃত ক্লাস','Pending Sessions':'বাকি সেশন','Only schedules with an End Time that has passed AND a Present attendance tick for that student and date are included in recorded teaching hours. Schedules without an End Time or without a Present attendance tick remain saved but are not counted.':'শুধু শেষের সময় পার হওয়া এবং সংশ্লিষ্ট শিক্ষার্থীর ওই তারিখে Attendance-এ Present টিক দেওয়া ক্লাসের সময় মোট পাঠদানের হিসাবে যোগ হবে। End Time বা Present টিক না থাকলে Schedule সংরক্ষিত থাকবে, কিন্তু ঘণ্টা গণনা হবে না।','Set each student’s required teaching days for this month. If blank, the student profile default is used.':'এই মাসে প্রত্যেক শিক্ষার্থীর কতদিন ক্লাস হবে তা নির্ধারণ করুন। ফাঁকা রাখলে শিক্ষার্থী প্রোফাইলের ডিফল্ট লক্ষ্য ব্যবহার হবে।',
+  'Monthly Income':'মাসিক আয়','Income by month':'মাসভিত্তিক আয়','Annual Income':'বার্ষিক আয়','Month':'মাস','Total Income':'মোট আয়','Paid Students':'পরিশোধিত শিক্ষার্থী','Daily Records':'দৈনিক রেকর্ড','Recorded Classes':'রেকর্ডকৃত ক্লাস','Set each student’s required teaching days for this month. If blank, the student profile default is used.':'এই মাসে প্রত্যেক শিক্ষার্থীর কতদিন ক্লাস হবে তা নির্ধারণ করুন। ফাঁকা রাখলে শিক্ষার্থী প্রোফাইলের ডিফল্ট লক্ষ্য ব্যবহার হবে।',
   'Enter amount received for this month':'এই মাসে পাওয়া টাকার পরিমাণ লিখুন',
   'Set a monthly fee or enter the amount received.':'মাসিক ফি নির্ধারণ করুন অথবা পাওয়া টাকার পরিমাণ লিখুন।',
   'Fee not set':'ফি নির্ধারণ করা হয়নি','Hours':'ঘণ্টা','Minutes':'মিনিট',
   'Week 1':'সপ্তাহ ১','Week 2':'সপ্তাহ ২','Week 3':'সপ্তাহ ৩','Week 4':'সপ্তাহ ৪','Week 5':'সপ্তাহ ৫','Week 6':'সপ্তাহ ৬',
   'Sat':'শনি','Sun':'রবি','Mon':'সোম','Tue':'মঙ্গল','Wed':'বুধ','Thu':'বৃহস্পতি','Fri':'শুক্র',
   'Monthly Progress':'মাসিক অগ্রগতি','Target':'লক্ষ্য','Not set':'নির্ধারিত নয়',
-  'Mark paid':'পরিশোধিত চিহ্নিত করুন','Mark unpaid':'বকেয়া চিহ্নিত করুন','Mark this month unpaid? The amount will be removed from income totals.':'এই মাসের বেতন বকেয়া করবেন? আয় থেকে এই টাকার পরিমাণ বাদ যাবে।','End Time must be later than Start Time':'শেষের সময় শুরুর সময়ের পরে হতে হবে।',
+  'Mark paid':'পরিশোধিত চিহ্নিত করুন','Mark unpaid':'বকেয়া চিহ্নিত করুন','Mark this month unpaid? The amount will be removed from income totals.':'এই মাসের বেতন বকেয়া করবেন? আয় থেকে এই টাকার পরিমাণ বাদ যাবে।',
   'Starting Date':'শুরুর তারিখ','Attendance Date':'উপস্থিতির তারিখ',
   'Monthly Tuition Progress':'মাসিক টিউশন অগ্রগতি','Remaining Days':'বাকি দিন',
   'Initialize from 0':'আবার ০ থেকে শুরু করুন','Record salary first':'আগে বেতন রেকর্ড করুন',
@@ -125,6 +126,16 @@ Object.assign(words,{
   'This cannot be undone. Student information and tuition fees are not changed.':'এই কাজ Undo করা যাবে না। Student Information ও Tuition Fee পরিবর্তন হবে না।'
 
 });
+Object.assign(words,{
+ 'To-do list':'কাজের তালিকা', 'Add task':'কাজ যোগ করুন', 'Task':'কাজ',
+ 'What needs to be done?':'কী কাজ করতে হবে?', 'Delete this task?':'এই কাজটি মুছে ফেলবেন?',
+ 'No tasks yet. Add one above.':'এখনও কোনো কাজ নেই। উপরে নতুন কাজ যোগ করুন।',
+ 'View tasks':'কাজ দেখুন', 'Task added':'কাজ যোগ হয়েছে', 'Task deleted':'কাজ মুছে ফেলা হয়েছে',
+ 'Total duration':'মোট সময়', 'hours':'ঘণ্টা', 'Yearly':'বার্ষিক',
+ 'Selected day':'নির্বাচিত দিন', 'Each attendance tick adds 1.5 hours.':'প্রতিটি উপস্থিতির টিকে ১.৫ ঘণ্টা যোগ হয়।',
+ 'Could not save attendance.':'উপস্থিতি সংরক্ষণ করা যায়নি।', 'Could not save task.':'কাজটি সংরক্ষণ করা যায়নি।',
+ 'Run schedule_tasks_migration.sql in Supabase to enable tasks.':'কাজের তালিকা চালু করতে Supabase-এ schedule_tasks_migration.sql চালান।'
+});
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const formatDate=(value:any)=>{if(!value)return '—';const raw=String(value).slice(0,10);const match=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);return match?`${match[2]}/${match[3]}/${match[1]}`:raw};const formatDateTime=(value:any)=>{if(!value)return '';const d=new Date(value);return new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',month:'2-digit',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(d).replace(',',' ·')};const formatFileSize=(bytes:number)=>bytes<1024?`${bytes} B`:bytes<1048576?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1048576).toFixed(1)} MB`;const fileExtension=(name:string)=>String(name||'').split('.').pop()?.toLowerCase()||'';
 const filePreviewKind=(fileRow:Row)=>{const ext=fileExtension(fileRow.original_name||fileRow.display_name),mime=String(fileRow.content_type||'').toLowerCase();if(mime.startsWith('image/')||['png','jpg','jpeg','gif','webp','bmp','svg'].includes(ext))return 'image';if(mime==='application/pdf'||ext==='pdf')return 'pdf';if(['doc','docx','xls','xlsx','ppt','pptx'].includes(ext))return 'office';if(mime.startsWith('text/')||['txt','csv','md','json','xml','log'].includes(ext))return 'text';return 'unsupported'};const pct=(a:Row[])=>attendancePercentage(a);const go=(path:string)=>{location.href=path};
 
@@ -148,7 +159,7 @@ function Brand({href='#home',className=''}:{href?:string,className?:string}){
 }
 
 function App(){const[lang,setLang]=useState<Lang>((localStorage.getItem('language')==='bn'?'bn':'en'));const[theme,setTheme]=useState(localStorage.getItem('ttp-theme')||'dark');const[mobileMenuOpen,setMobileMenuOpen]=useState(false);const t=(s:string)=>lang==='bn'?words[s]||s:s;useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.lang=lang;localStorage.setItem('ttp-theme',theme);localStorage.setItem('language',lang)},[theme,lang]);const switches=<><button className="plain" onClick={()=>setLang(lang==='en'?'bn':'en')}>{lang==='en'?'বাংলা':'English'}</button><button className="plain" aria-label="Toggle theme" onClick={()=>setTheme(theme==='light'?'dark':'light')}>{theme==='light'?'◐':'☀'}</button></>;
-if(location.pathname.startsWith('/admin'))return <Admin t={t} switches={switches}/>;
+if(location.pathname.startsWith('/admin'))return <Admin lang={lang} t={t} switches={switches}/>;
 return <>
 <header className="site-header">
   <Brand />
@@ -221,7 +232,6 @@ return <>
 <footer className="site-footer"><Brand /><span>{t('Afran Islam Torun')} · +880 1631-951696</span><a href="/admin">{t('Admin login')} ↗</a><span>© {new Date().getFullYear()} Torun's Tuition Point · {t('All rights reserved.')}</span></footer><div className="developer-credit">Developed by Ashrafujjaman Rafi</div>
 </>}
 const studentFields=['name','phone','institution','level','subjects','guardian','fee','monthly_target','joined','notes','status'];
-const scheduleFields=['day','start_time','end_time','student_id','class_name','subject','location','mode','notes'];
 const classOptions=['9','10','HSC 1st Year','HSC 2nd Year','Admission'];
 const teachingResources=[
  {id:'walter-fendt',name:'Walter Fendt',subtitle:'Interactive Physics Applets',icon:'⚛️',url:'https://www.walter-fendt.de/html5/phen/',subjects:['Physics'],description:'Interactive physics applets for demonstrating mechanics, forces, motion, waves, electrodynamics, optics, thermodynamics and modern physics. Change variables and show students how physical systems behave.'},
@@ -238,19 +248,14 @@ const teachingResourceCategories=['All Tools','Physics','Electronics','Mathemati
 
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monthApplies=(studentRow:Row,monthNumber:number,year:number)=>{if(studentRow.joined){const joinedYear=Number(String(studentRow.joined).slice(0,4));const joinedMonth=Number(String(studentRow.joined).slice(5,7));if(!(year>joinedYear||(year===joinedYear&&monthNumber>=joinedMonth)))return false}if(studentRow.archived_at){const archived=String(studentRow.archived_at);const archivedYear=Number(archived.slice(0,4));const archivedMonth=Number(archived.slice(5,7));if(year>archivedYear||(year===archivedYear&&monthNumber>archivedMonth))return false}return true};
-const scheduleMinutes=(row:Row)=>{if(!row.start_time||!row.end_time)return 0;const [sh,sm]=String(row.start_time).slice(0,5).split(':').map(Number);const [eh,em]=String(row.end_time).slice(0,5).split(':').map(Number);if([sh,sm,eh,em].some(n=>!Number.isFinite(n)))return 0;let total=(eh*60+em)-(sh*60+sm);if(total<0)return 0;return total};
-const formatHours=(minutes:number)=>`${Math.floor(minutes/60)}h ${minutes%60}m`;
-const shiftIsoDay=(iso:string,offset:number)=>{const d=new Date(`${iso}T00:00:00Z`);d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)};
-const weekStartSaturday=(iso:string)=>{const day=new Date(`${iso}T00:00:00Z`).getUTCDay();return shiftIsoDay(iso,-((day+1)%7))};
-const completedSchedule=(row:Row)=>Boolean(row.end_time&&row.day&&Date.parse(`${row.day}T${String(row.end_time).slice(0,5)}:00+06:00`)<=Date.now());
-
-const formFieldLabels:Record<string,string>={name:'Full Name',phone:'Phone Number',institution:'Institution',level:'Class',subjects:'Subjects',guardian:'Guardian Phone',fee:'Monthly Tuition Fee',monthly_target:'Monthly Class Target',joined:'Starting Date',notes:'Notes',status:'Status',day:'Date',start_time:'Start Time',end_time:'End Time',student_id:'Student',subject:'Subject',class_name:'Class',location:'Location',mode:'Mode'};
-const scheduleHeaderLabels:Record<string,string>={day:'Date',start_time:'Start Time',name:'Student',class_name:'Class',subject:'Subject',mode:'Mode',status:'Status',Action:'Action',end_time:'End Time'};
-function Admin({t,switches}:{t:(s:string)=>string,switches:React.ReactNode}){const[auth,setAuth]=useState(false),[ready,setReady]=useState(false),[page,setPage]=useState('Overview'),[data,setData]=useState<Record<string,Row[]>>({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]}),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[date,setDate]=useState(today()),[search,setSearch]=useState(''),[filter,setFilter]=useState('active'),[sort,setSort]=useState(false),[period,setPeriod]=useState('Daily'),[editor,setEditor]=useState<{table:string,row:Row}|null>(null),[detail,setDetail]=useState<Row|null>(null),[marks,setMarks]=useState<Record<string,string>>({}),[trash,setTrash]=useState(false),[selected,setSelected]=useState<string[]>([]),[month,setMonth]=useState(today().slice(0,7));const[salaryYear,setSalaryYear]=useState(Number(today().slice(0,4)));const[hoursPeriod,setHoursPeriod]=useState('Weekly'),[hoursAnchor,setHoursAnchor]=useState(today()),[targetDrafts,setTargetDrafts]=useState<Record<string,string>>({}),[selectedFile,setSelectedFile]=useState<File|null>(null),[fileNameDraft,setFileNameDraft]=useState(''),[fileInputKey,setFileInputKey]=useState(0),[previewFile,setPreviewFile]=useState<Row|null>(null),[previewUrl,setPreviewUrl]=useState(''),[previewLoading,setPreviewLoading]=useState(false),[previewError,setPreviewError]=useState(''),[previewText,setPreviewText]=useState(''),[adjustmentDraft,setAdjustmentDraft]=useState<{id?:string,year:number,month:number,amount:string,note:string}>({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''}),[showHiddenSalaryStudents,setShowHiddenSalaryStudents]=useState(false),[resourceSearch,setResourceSearch]=useState(''),[resourceCategory,setResourceCategory]=useState('All Tools'),[salaryResetPassword,setSalaryResetPassword]=useState(''),[salaryResetPhrase,setSalaryResetPhrase]=useState('');
+const hourPeriods = ['Weekly', 'Monthly', 'Yearly'] as const;
+const weekdays = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const formFieldLabels:Record<string,string>={name:'Full Name',phone:'Phone Number',institution:'Institution',level:'Class',subjects:'Subjects',guardian:'Guardian Phone',fee:'Monthly Tuition Fee',monthly_target:'Monthly Class Target',joined:'Starting Date',notes:'Notes',status:'Status'};
+function Admin({lang,t,switches}:{lang:Lang,t:(s:string)=>string,switches:React.ReactNode}){const[auth,setAuth]=useState(false),[ready,setReady]=useState(false),[page,setPage]=useState('Overview'),[data,setData]=useState<Record<string,Row[]>>({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]}),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[date,setDate]=useState(today()),[search,setSearch]=useState(''),[filter,setFilter]=useState('active'),[sort,setSort]=useState(false),[editor,setEditor]=useState<{table:string,row:Row}|null>(null),[detail,setDetail]=useState<Row|null>(null),[trash,setTrash]=useState(false),[selected,setSelected]=useState<string[]>([]),[month,setMonth]=useState(today().slice(0,7));const[salaryYear,setSalaryYear]=useState(Number(today().slice(0,4)));const[hoursPeriod,setHoursPeriod]=useState<typeof hourPeriods[number]>('Weekly'),[hoursAnchor,setHoursAnchor]=useState(today()),[targetDrafts,setTargetDrafts]=useState<Record<string,string>>({}),[selectedFile,setSelectedFile]=useState<File|null>(null),[fileNameDraft,setFileNameDraft]=useState(''),[fileInputKey,setFileInputKey]=useState(0),[previewFile,setPreviewFile]=useState<Row|null>(null),[previewUrl,setPreviewUrl]=useState(''),[previewLoading,setPreviewLoading]=useState(false),[previewError,setPreviewError]=useState(''),[previewText,setPreviewText]=useState(''),[adjustmentDraft,setAdjustmentDraft]=useState<{id?:string,year:number,month:number,amount:string,note:string}>({year:Number(today().slice(0,4)),month:Number(today().slice(5,7)),amount:'',note:''}),[showHiddenSalaryStudents,setShowHiddenSalaryStudents]=useState(false),[resourceSearch,setResourceSearch]=useState(''),[resourceCategory,setResourceCategory]=useState('All Tools'),[salaryResetPassword,setSalaryResetPassword]=useState(''),[salaryResetPhrase,setSalaryResetPhrase]=useState('');
 async function check(){if(!db){setReady(true);return}const {data:s}=await db.auth.getSession();if(s.session){const {data:a}=await db.from('admin_users').select('id').eq('id',s.session.user.id).maybeSingle();setAuth(!!a)}else setAuth(false);setReady(true)}
 async function load(){if(!db)return;setBusy(true);try{const tables=Object.keys(data);const results=await Promise.all(tables.map(async x=>{const rows:Row[]=[];for(let offset=0;;offset+=500){const r=await db!.from(x).select('*').order('created_at',{ascending:false}).order('id').range(offset,offset+499);if(r.error)throw r.error;rows.push(...(r.data||[]));if((r.data||[]).length<500)break}return rows}));setData(Object.fromEntries(tables.map((x,i)=>[x,results[i]])))}catch(e){setMsg(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
-useEffect(()=>{void check();const sub=db?.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){setAuth(false);setPreviewFile(null);setPreviewUrl('');setPreviewText('');setData({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]})}});return()=>{sub?.data.subscription.unsubscribe()}},[]);useEffect(()=>{if(auth)void load()},[auth]);useEffect(()=>{setMarks(Object.fromEntries(data.attendance.filter(a=>a.day===date).map(a=>[a.student_id,a.status])))},[date,data.attendance]);useEffect(()=>{setTargetDrafts({})},[month]);
-async function mutate(table:string,row:Row){if(!db)return;setBusy(true);const{id,created_at,...values}=row;if(table==='students'){for(const key of ['phone','institution','level','guardian','fee','monthly_target','joined','notes'])if(values[key]==='')values[key]=null;if(!values.status)values.status='active'}if(table==='schedules'&&values.end_time==='')values.end_time=null;const res=id?await db.from(table).update(values).eq('id',id):await db.from(table).insert(values);setBusy(false);if(res.error){setMsg(res.error.message);return}setEditor(null);setMsg('Saved');await load()}
+useEffect(()=>{void check();const sub=db?.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){setAuth(false);setPreviewFile(null);setPreviewUrl('');setPreviewText('');setData({students:[],attendance:[],schedules:[],salary_tracker:[],student_monthly_targets:[],personal_files:[],income_adjustments:[],activity_logs:[],audit_events:[]})}});return()=>{sub?.data.subscription.unsubscribe()}},[]);useEffect(()=>{if(auth)void load()},[auth]);useEffect(()=>{setTargetDrafts({})},[month]);
+async function mutate(table:string,row:Row){if(!db)return;setBusy(true);const{id,created_at,...values}=row;if(table==='students'){for(const key of ['phone','institution','level','guardian','fee','monthly_target','joined','notes'])if(values[key]==='')values[key]=null;if(!values.status)values.status='active'}const res=id?await db.from(table).update(values).eq('id',id):await db.from(table).insert(values);setBusy(false);if(res.error){setMsg(res.error.message);return}setEditor(null);setMsg('Saved');await load()}
 async function saveMonthlyTarget(studentRow:Row,rawValue:string){
  if(!db)return;
  const year=Number(month.slice(0,4)),monthNumber=Number(month.slice(5,7));
@@ -302,18 +307,69 @@ async function restoreStudent(studentRow:Row){
  if(result.error){setMsg(result.error.message);return}
  setMsg('Student restored');await load();
 }
-async function toggleAttendance(studentRow:Row,checked:boolean){
- if(!db)return;
- const status=checked?'present':'absent';
- const markedAt=checked?new Date().toISOString():null;
- setMarks(current=>({...current,[studentRow.id]:status}));
- setBusy(true);
- const result=await db.from('attendance').upsert({student_id:studentRow.id,day:date,status,marked_at:markedAt},{onConflict:'student_id,day'});
- setBusy(false);
- if(result.error){setMsg(result.error.message);await load();return}
- setMsg(checked?'Attendance saved':'Attendance unmarked');
- await load();
-}async function toggleSalary(studentRow:Row,monthNumber:number){
+async function toggleAttendance(studentRow:Row,checked:boolean) {
+  if (!db || busy || !date) return;
+  const patch = {student_id:studentRow.id, day:date, status:checked?'present':'absent',
+    marked_at:checked?new Date().toISOString():null};
+  const before = data.attendance;
+  const matches = (row:Row) => row.student_id===patch.student_id && row.day===patch.day;
+  const existing = before.find(matches);
+  setBusy(true);
+  setMsg('');
+  setHoursAnchor(date);
+  setData(prev => ({...prev, attendance:existing
+    ? before.map(row => matches(row) ? {...row,...patch} : row)
+    : [patch,...before]}));
+  try {
+    const result = await db.from('attendance').upsert(patch,{onConflict:'student_id,day'});
+    if (result.error) throw new Error(result.error.message);
+    setMsg(checked?'Attendance saved':'Attendance unmarked');
+    await load();
+  } catch (error) {
+    setData(prev => ({...prev, attendance:before}));
+    setMsg(error instanceof Error ? error.message : 'Could not save attendance.');
+  } finally {setBusy(false)}
+}
+
+async function saveTask(id:string|null, change:Change|null) {
+  if (!db || busy || (!id && !change)) return false;
+  const original = data.schedules;
+  const ticking = change && 'is_done' in change;
+  if (ticking) {
+    setData(prev=>({...prev,schedules:original.map(row=>row.id===id?{...row,...change}:row)}));
+  }
+  setBusy(true);
+  setMsg('');
+  try {
+    const query = db.from('schedules');
+    let result;
+    if (!id) {
+      if (!change || !('task_title' in change)) return false;
+      result = await query.insert(change);
+    } else if (!change) {
+      result = await query.delete().eq('id',id);
+    } else if ('is_done' in change) {
+      result = await query.update({is_done:change.is_done}).eq('id',id);
+    } else {
+      result = await query.update(change).eq('id',id);
+    }
+    if (result.error) {
+      const hint = /task_title|is_done/.test(result.error.message)
+        ? 'Run schedule_tasks_migration.sql in Supabase to enable tasks.'
+        : result.error.message;
+      throw new Error(hint);
+    }
+    setMsg(!id?'Task added':!change?'Task deleted':'Saved');
+    await load();
+    return true;
+  } catch (error) {
+    if (ticking) setData(prev=>({...prev,schedules:original}));
+    setMsg(error instanceof Error ? error.message : 'Could not save task.');
+    return false;
+  } finally {setBusy(false)}
+}
+
+async function toggleSalary(studentRow:Row,monthNumber:number){
  if(!db)return;
  const existing=data.salary_tracker.find(r=>r.student_id===studentRow.id&&Number(r.year)===salaryYear&&Number(r.month)===monthNumber);
  const nextStatus=existing?.status==='paid'?'unpaid':'paid';
@@ -473,25 +529,18 @@ async function history(op:string){if(!db||!selected.length||!confirm(t('Confirm 
 function csv(table:string){const rows=data[table];if(!rows.length)return;const keys=Object.keys(rows[0]);const exportHeader=(k:string)=>k==='level'||k==='class_name'?'Class':k;const escape=(v:any)=>'"'+String(v??'').replace(/^[=+@\-]/,"'$&").replaceAll('"','""')+'"';const dateKeys=['day','joined','paid_date','cycle_start_date','archived_at','created_at','marked_at'];const dateTimeKeys=['marked_at'];const content=[keys.map(exportHeader).join(','),...rows.map(r=>keys.map(k=>escape(dateTimeKeys.includes(k)&&r[k]?formatDateTime(r[k]):dateKeys.includes(k)&&r[k]?formatDate(r[k]):r[k])).join(','))].join('\n');const url=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=table+'.csv';a.click();URL.revokeObjectURL(url)}
 const displaySnapshot=(value:Row|null)=>{if(!value)return value;const copy={...value};for(const key of ['day','joined','paid_date','cycle_start_date','archived_at'])if(copy[key])copy[key]=formatDate(copy[key]);for(const key of ['created_at','marked_at'])if(copy[key])copy[key]=formatDateTime(copy[key]);if('level' in copy){copy.Class=copy.level;delete copy.level}if('class_name' in copy){copy.Class=copy.class_name;delete copy.class_name}return copy};const student=(id:string)=>data.students.find(s=>s.id===id)?.name||id;const active=data.students.filter(s=>s.status==='active');const subjectGroups=Array.from(new Set(active.flatMap(s=>Array.isArray(s.subjects)?s.subjects:[]))).sort((a,b)=>String(a).localeCompare(String(b)));const classGroups=[...classOptions.filter(className=>active.some(s=>s.level===className)),...Array.from(new Set(active.filter(s=>s.level&&!classOptions.includes(s.level)).map(s=>String(s.level)))),...(active.some(s=>!s.level)?['Not assigned']:[])];const visibleStudents=data.students.filter(s=>(filter==='All'||s.status===filter)&&[s.name,s.phone,s.institution].join(' ').toLowerCase().includes(search.toLowerCase())).sort((a,b)=>sort?a.name.localeCompare(b.name):0);
  const monthlyTargetRecordFor=(studentRow:Row,monthKey:string)=>{const [year,monthNumber]=monthKey.split('-').map(Number);return data.student_monthly_targets.find(r=>r.student_id===studentRow.id&&Number(r.year)===year&&Number(r.month)===monthNumber)};
- const monthlyCompletionFor=(studentRow:Row,monthKey:string)=>{const [year,monthNumber]=monthKey.split('-').map(Number);const applicable=monthApplies(studentRow,monthNumber,year);const record=monthlyTargetRecordFor(studentRow,monthKey);const target=applicable?Number(record?.target_days??studentRow.monthly_target??0):0;const cycleStart=record?.cycle_start_date||`${monthKey}-01`;const completed=applicable?data.attendance.filter(a=>a.student_id===studentRow.id&&String(a.day).startsWith(monthKey)&&String(a.day)>=cycleStart&&['present','late'].includes(a.status)).length:0;const percent=target>0?Math.min(100,Math.round(completed/target*100)):null;return {target,completed,remaining:target>0?Math.max(0,target-completed):null,percent,done:target>0&&completed>=target,notApplicable:!applicable,cycleStart,cycleNumber:Number(record?.cycle_number||1)}};
- const attendanceTicked=(row:Row)=>hasAttendanceTick(row,data.attendance);
- const recordedSchedule=(row:Row)=>completedSchedule(row)&&attendanceTicked(row);
- const recordedSchedules=data.schedules.filter(recordedSchedule);
- const minutesForDay=(dayKey:string)=>recordedSchedules.filter(s=>s.day===dayKey).reduce((sum,s)=>sum+scheduleMinutes(s),0);
- let hourBuckets:{key:string,label:string,minutes:number}[]=[];
- if(hoursPeriod==='Weekly'){
-  const weekStart=weekStartSaturday(hoursAnchor);
-  hourBuckets=Array.from({length:7},(_,i)=>{const key=shiftIsoDay(weekStart,i);const dayName=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(`${key}T00:00:00Z`).getUTCDay()];return {key,label:`${t(dayName)} ${key.slice(8,10)}`,minutes:minutesForDay(key)}});
- }else if(hoursPeriod==='Monthly'){
-  const year=Number(hoursAnchor.slice(0,4)),monthNumber=Number(hoursAnchor.slice(5,7)),daysInMonth=new Date(Date.UTC(year,monthNumber,0)).getUTCDate(),firstDay=`${year}-${String(monthNumber).padStart(2,'0')}-01`,firstOffset=(new Date(`${firstDay}T00:00:00Z`).getUTCDay()+1)%7,firstWeek=shiftIsoDay(firstDay,-firstOffset),weekCount=Math.ceil((daysInMonth+firstOffset)/7);
-  hourBuckets=Array.from({length:weekCount},(_,i)=>{const startDay=shiftIsoDay(firstWeek,i*7),endDay=shiftIsoDay(startDay,6);const minutes=recordedSchedules.filter(s=>s.day>=startDay&&s.day<=endDay&&s.day.startsWith(hoursAnchor.slice(0,7))).reduce((sum,s)=>sum+scheduleMinutes(s),0);return {key:String(i+1),label:t(`Week ${i+1}`),minutes}});
- }else{
-  const year=Number(hoursAnchor.slice(0,4));
-  hourBuckets=monthNames.map((label,i)=>({key:String(i+1),label:t(label).slice(0,3),minutes:recordedSchedules.filter(s=>s.day.startsWith(`${year}-${String(i+1).padStart(2,'0')}`)).reduce((sum,s)=>sum+scheduleMinutes(s),0)}));
- }
- const hoursTotalMinutes=hourBuckets.reduce((sum,b)=>sum+b.minutes,0);
- const maxHoursMinutes=Math.max(1,...hourBuckets.map(b=>b.minutes));
- const dailyHourRows=data.schedules.filter(s=>s.day===hoursAnchor).sort((a,b)=>a.start_time.localeCompare(b.start_time));
+ const monthlyCompletionFor=(studentRow:Row,monthKey:string)=>{const [year,monthNumber]=monthKey.split('-').map(Number);const applicable=monthApplies(studentRow,monthNumber,year);const record=monthlyTargetRecordFor(studentRow,monthKey);const target=applicable?Number(record?.target_days??studentRow.monthly_target??0):0;const cycleStart=record?.cycle_start_date||`${monthKey}-01`;const completed=applicable?data.attendance.filter(a=>a.student_id===studentRow.id&&String(a.day).startsWith(monthKey)&&String(a.day)>=cycleStart&&isTicked(a.status)).length:0;const percent=target>0?Math.min(100,Math.round(completed/target*100)):null;return {target,completed,remaining:target>0?Math.max(0,target-completed):null,percent,done:target>0&&completed>=target,notApplicable:!applicable,cycleStart,cycleNumber:Number(record?.cycle_number||1)}};
+ const hourValue = (minutes:number) => (minutes/60).toLocaleString(lang==='bn'?'bn-BD':'en-US',{maximumFractionDigits:1});
+ const formatHours = (minutes:number) => hourValue(minutes)+' '+t('hours');
+ const report = teachingReport(data.attendance, hoursAnchor, hoursPeriod);
+ const attendanceByStudent = new Map(data.attendance.filter(row=>row.day===date).map(row=>[row.student_id,row]));
+ const attendanceMinutes = Array.from(attendanceByStudent.values()).filter(row=>isTicked(row.status)).length * MINUTES_PER_TICK;
+ const maxHoursMinutes = Math.max(1,...report.buckets.map(b=>b.minutes));
+ const hourBuckets = report.buckets.map((bucket,i)=>({
+   ...bucket, key: String(i),
+   label: hoursPeriod==='Weekly' ? t(weekdays[i])+' '+bucket.day.slice(8)
+     : hoursPeriod==='Monthly' ? t('Week '+(i+1)) : t(monthNames[i]).slice(0,3)
+ }));
  const salaryYearRows=data.salary_tracker.filter(r=>Number(r.year)===salaryYear);
  const paidSalaryRows=salaryYearRows.filter(r=>r.status==='paid');
  const paidMonthCount=paidSalaryRows.length;
@@ -574,18 +623,23 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
 </>}
 {page==='Attendance'&&<>
  <div className="controls attendance-toolbar">
-  <label>{t('Attendance Date')}<input type="date" lang="en-US" value={date} onChange={e=>setDate(e.target.value)}/><small className="date-format-hint">{formatDate(date)}</small></label>
-  <button className="outline" onClick={()=>csv('attendance')}>{t('Export CSV')}</button>
+  <label>{t('Attendance Date')}<input type="date" lang="en-US" value={date} onChange={e=>{if(e.target.value){setDate(e.target.value);setHoursAnchor(e.target.value)}}}/><small className="date-format-hint">{formatDate(date)}</small></label>
+  <button className="outline" disabled={busy} onClick={()=>csv('attendance')}>{t('Export CSV')}</button>
+ </div>
+ <div className="attendance-summary">
+   <span>{t('Each attendance tick adds 1.5 hours.')}</span>
+   <strong aria-live="polite">{t('Total Hours')} · {formatHours(attendanceMinutes)}</strong>
  </div>
  <div className="attendance-tick-list">
   {data.students.filter(s=>s.status==='active').map(s=>{
-   const attendanceRecord=data.attendance.find(a=>a.student_id===s.id&&a.day===date);
-   const isChecked=['present','late'].includes(marks[s.id]||attendanceRecord?.status||'');
-   const savedAt=attendanceRecord?.marked_at||(['present','late'].includes(attendanceRecord?.status)?attendanceRecord?.created_at:null);
+   const attendanceRecord=attendanceByStudent.get(s.id);
+   const isChecked=isTicked(attendanceRecord?.status);
+   const savedAt=attendanceRecord?.marked_at||(isChecked?attendanceRecord?.created_at:null);
    return <div className="attendance-row" key={s.id}>
     <div className="attendance-student-name">
      <strong>{s.name}</strong>
      <small>{t('Starting Date')}: {formatDate(s.joined)}</small>
+     <span className={isChecked?'tick-duration counted':'tick-duration'}>{t('Total duration')}: {formatHours(isChecked ? MINUTES_PER_TICK : 0)}</span>
     </div>
     <div className="attendance-tick-wrap">
      <label className="attendance-tick" aria-label={`${t('Mark attendance')} ${s.name}`}>
@@ -611,39 +665,32 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
   </tbody></table>{!active.length&&<p>{t('No records')}</p>}</div>
  </section>
 </>}
-{page==='Schedule'&&<>
- <div className="controls"><button onClick={()=>setEditor({table:'schedules',row:{day:date,start_time:'',end_time:'',student_id:'',class_name:'',subject:'',mode:'offline'}})}>{t('Add schedule')}</button><button className="outline" onClick={()=>csv('schedules')}>{t('Export CSV')}</button><input type="date" lang="en-US" value={date} onChange={e=>setDate(e.target.value)}/><small className="date-format-hint">{formatDate(date)}</small><select value={period} onChange={e=>setPeriod(e.target.value)}>{['Daily','Weekly','Monthly'].map(s=><option key={s} value={s}>{t(s)}</option>)}</select></div>
- {period==='Monthly'&&<div className="calendar">{Array.from({length:new Date(Number(date.slice(0,4)),Number(date.slice(5,7)),0).getDate()},(_,i)=>{const d=date.slice(0,7)+'-'+String(i+1).padStart(2,'0');return <button className="outline" key={d} onClick={()=>{setDate(d);setPeriod('Daily')}}>{i+1}<small>{data.schedules.filter(s=>s.day===d).length}</small></button>})}</div>}
- <div className="table-wrap"><table><thead><tr>{['day','start_time','end_time','name','class_name','subject','mode','Duration','status','Action'].map(s=><th key={s}>{t(scheduleHeaderLabels[s]||s)}</th>)}</tr></thead><tbody>
- {data.schedules.filter(s=>period==='Daily'?s.day===date:period==='Monthly'?s.day.startsWith(date.slice(0,7)):s.day>=date&&((Date.parse(s.day)-Date.parse(date))/86400000)<7).sort((a,b)=>(a.day+a.start_time).localeCompare(b.day+b.start_time)).map(s=>{const mins=scheduleMinutes(s);const ended=completedSchedule(s);const finished=recordedSchedule(s);const state=finished?'Completed':s.end_time?(ended?'Attendance not ticked':'Upcoming'):'No end time';return <tr key={s.id}>
-  <td>{formatDate(s.day)}</td><td>{String(s.start_time||'').slice(0,5)}</td><td>{s.end_time?String(s.end_time).slice(0,5):'—'}</td><td>{student(s.student_id)}</td><td>{t(s.class_name||'Not assigned')}</td><td>{t(s.subject)}</td><td>{t(s.mode)}</td><td>{mins?formatHours(mins):'—'}</td><td>{t(state)}</td>
-  <td><button className="plain" onClick={()=>setEditor({table:'schedules',row:{...s}})}>{t('Edit')}</button><button className="plain" onClick={async()=>{if(confirm(t('Confirm action?'))){const r=await db!.from('schedules').delete().eq('id',s.id);setMsg(r.error?r.error.message:'Saved');await load()}}}>{t('Delete')}</button></td>
- </tr>})}
- </tbody></table></div>
-</>}
+{page==='Schedule'&&<Schedule tasks={data.schedules as Task[]} initialDay={today()}
+  translate={t} studentName={student} formatDate={formatDate} busy={busy}
+  save={saveTask} exportTasks={()=>csv('schedules')}/>}
 {page==='Daily Teaching Hours'&&<>
  <div className="hours-toolbar">
-  <label>{t('Date')}<input type="date" lang="en-US" value={hoursAnchor} onChange={e=>setHoursAnchor(e.target.value)}/><small className="date-format-hint">{formatDate(hoursAnchor)}</small></label>
-  <div className="segmented-hours">{['Weekly','Monthly','Yearly'].map(p=><button key={p} className={hoursPeriod===p?'selected':'outline'} onClick={()=>setHoursPeriod(p)}>{t(p)}</button>)}</div>
+  <label>{t('Date')}<input type="date" lang="en-US" value={hoursAnchor} onChange={e=>setHoursAnchor(e.target.value || hoursAnchor)}/><small className="date-format-hint">{formatDate(hoursAnchor)}</small></label>
+  <div className="segmented-hours">{hourPeriods.map(p=><button key={p} aria-pressed={hoursPeriod===p} className={hoursPeriod===p?'selected':'outline'} onClick={()=>setHoursPeriod(p)}>{t(p)}</button>)}</div>
  </div>
- <div className="stats">
-  <div><small>{t('Total Hours')}</small><strong>{formatHours(hoursTotalMinutes)}</strong></div>
-  <div><small>{t('Recorded Classes')}</small><strong>{recordedSchedules.filter(s=>hoursPeriod==='Weekly'?s.day>=weekStartSaturday(hoursAnchor)&&s.day<=shiftIsoDay(weekStartSaturday(hoursAnchor),6):hoursPeriod==='Monthly'?s.day.startsWith(hoursAnchor.slice(0,7)):s.day.startsWith(hoursAnchor.slice(0,4))).length}</strong></div>
-  <div><small>{t('Pending Sessions')}</small><strong>{data.schedules.filter(s=>!recordedSchedule(s)&&(hoursPeriod==='Weekly'?s.day>=weekStartSaturday(hoursAnchor)&&s.day<=shiftIsoDay(weekStartSaturday(hoursAnchor),6):hoursPeriod==='Monthly'?s.day.startsWith(hoursAnchor.slice(0,7)):s.day.startsWith(hoursAnchor.slice(0,4)))).length}</strong></div>
+ <div className="stats teaching-totals">
+  <div><small>{t('Total Hours')} · {t(hoursPeriod)}</small><strong>{formatHours(report.minutes)}</strong></div>
+  <div><small>{t('Recorded Classes')} · {t(hoursPeriod)}</small><strong>{report.classes}</strong></div>
+  <div><small>{t('Selected day')} · {formatDate(hoursAnchor)}</small><strong>{formatHours(report.dailyMinutes)}</strong></div>
  </div>
  <section className="hours-chart-panel">
-  <div className="chart-heading"><div><h2>{t('Teaching Hours')}</h2><p>{t('Hours by period')}</p></div><strong>{formatHours(hoursTotalMinutes)}</strong></div>
-  <div className="hours-chart">{hourBuckets.map(b=><div className="hours-bar-wrap" key={b.key}>
-   <span className="hours-bar-value">{b.minutes?formatHours(b.minutes):'—'}</span>
+  <div className="chart-heading"><div><h2>{t('Teaching Hours')}</h2><p>{t('Hours by period')}</p></div><strong>{formatHours(report.minutes)}</strong></div>
+  <div className={hoursPeriod==='Yearly'?'hours-chart':'hours-chart fit-hours'}>{hourBuckets.map(b=><div className="hours-bar-wrap" key={b.key} title={b.label+' · '+formatHours(b.minutes)}>
+   <span className="hours-bar-value">{b.minutes?hourValue(b.minutes):'—'}</span>
    <div className="hours-bar-track"><span className="hours-bar" style={{height:`${b.minutes?Math.max(5,b.minutes/maxHoursMinutes*100):0}%`}}/></div>
    <small>{b.label}</small>
   </div>)}</div>
  </section>
  <h2>{t('Daily Records')} · {formatDate(hoursAnchor)}</h2>
- <div className="table-wrap"><table><thead><tr><th>{t('Student')}</th><th>{t('Start Time')}</th><th>{t('End Time')}</th><th>{t('Duration')}</th><th>{t('Status')}</th></tr></thead><tbody>
- {dailyHourRows.map(s=>{const mins=scheduleMinutes(s);const ended=completedSchedule(s);const finished=recordedSchedule(s);const state=finished?'Completed':!s.end_time?'No end time':ended?'Attendance not ticked':'Scheduled';return <tr key={s.id}><td>{student(s.student_id)}</td><td>{String(s.start_time||'').slice(0,5)}</td><td>{s.end_time?String(s.end_time).slice(0,5):'—'}</td><td>{finished?formatHours(mins):'—'}</td><td>{t(state)}</td></tr>})}
- </tbody></table>{!dailyHourRows.length&&<p>{t('No records')}</p>}</div>
- <p className="section-intro">{t('Only schedules with an End Time that has passed are included in recorded teaching hours. Schedules without an End Time remain saved but are not counted.')}</p>
+ <div className="table-wrap"><table><thead><tr><th>{t('Student')}</th><th>{t('Duration')}</th></tr></thead><tbody>
+ {report.daily.map(row=><tr key={row.student_id}><td>{student(row.student_id)}</td><td>{formatHours(MINUTES_PER_TICK)}</td></tr>)}
+ </tbody></table>{!report.daily.length&&<p>{t('No records')}</p>}</div>
+ <p className="section-intro">{t('Each attendance tick adds 1.5 hours.')}</p>
 </>}
 {page==='Salary Tracker'&&<>
  <div className="salary-toolbar">
@@ -806,7 +853,7 @@ return <div className="admin"><aside><Brand href="/" className="admin-brand"/>{[
   </div>
  </section>
 </div>}
-{editor&&<div className="overlay"><form className="modal" onSubmit={e=>{e.preventDefault();const r={...editor.row};if(editor.table==='schedules'&&r.end_time&&r.start_time&&String(r.end_time).slice(0,5)<=String(r.start_time).slice(0,5)){setMsg('End Time must be later than Start Time');return}if(editor.table==='students'&&!r.subjects?.length){setMsg('Select');return}if(editor.table==='students'){for(const k of ['phone','institution','level','guardian','fee','monthly_target','joined','notes'])if(r[k]==='')r[k]=null;if(!r.status)r.status='active'}void mutate(editor.table,r)}}><h2>{t(editor.row.id?'Edit':editor.table==='students'?'Add student':'Add schedule')}</h2>{(editor.table==='students'?studentFields:scheduleFields).map(k=>{const v=editor.row[k]??'';const update=(value:any)=>setEditor(old=>old?{...old,row:{...old.row,[k]:value}}:null);const opts:Record<string,string[]>={level:classOptions,status:['active','inactive'],mode:['online','offline']};const isStudentForm=editor.table==='students';const selectedStudent=!isStudentForm?data.students.find(s=>s.id===editor.row.student_id):undefined;const availableSubjects=Array.isArray(selectedStudent?.subjects)?selectedStudent.subjects:[];return <label key={k}>{t(formFieldLabels[k]||k)}{k==='subjects'?<div className="controls">{['Physics','Chemistry','Mathematics'].map(s=><label key={s}><input type="checkbox" checked={Array.isArray(v)&&v.includes(s)} onChange={e=>update(e.target.checked?[...(v||[]),s]:(v||[]).filter((x:string)=>x!==s))}/>{t(s)}</label>)}</div>:k==='student_id'?<select required value={v} onChange={e=>{const nextId=e.target.value;const nextStudent=data.students.find(s=>s.id===nextId);const nextSubjects=Array.isArray(nextStudent?.subjects)?nextStudent.subjects:[];setEditor(old=>old?{...old,row:{...old.row,student_id:nextId,class_name:nextStudent?.level||'',subject:nextSubjects.length===1?nextSubjects[0]:nextSubjects.includes(old.row.subject)?old.row.subject:''}}:null)}}><option value="">{t('Select')}</option>{data.students.filter(s=>s.status==='active'||s.id===v).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select>:k==='class_name'&&!isStudentForm?<><input className="auto-filled-field" type="text" value={selectedStudent?.level?t(selectedStudent.level):selectedStudent?t('Not assigned'):t('Select student first')} readOnly/><small className="schedule-auto-hint">{t('Class is filled from the student profile.')}</small></>:k==='subject'&&!isStudentForm?<><select required value={v} disabled={!selectedStudent||availableSubjects.length===0} onChange={e=>update(e.target.value)}><option value="">{t(availableSubjects.length?'Select subject':'No saved subjects')}</option>{availableSubjects.map((s:string)=><option key={s} value={s}>{t(s)}</option>)}{v&&!availableSubjects.includes(v)&&<option value={v}>{t(v)}</option>}</select>{availableSubjects.length>1&&<small className="schedule-auto-hint">{t('Choose from the student’s saved subjects.')}</small>}</>:opts[k]?<select required={!isStudentForm} value={v} onChange={e=>update(e.target.value)}><option value="">{t('Select')}</option>{[...opts[k],...(v&&!opts[k].includes(v)?[v]:[])].map(s=><option key={s} value={s}>{t(s)}</option>)}</select>:k==='notes'?<textarea value={v} onChange={e=>update(e.target.value)}/>:<input required={isStudentForm?k==='name':!['notes','location','end_time'].includes(k)} type={['day','joined'].includes(k)?'date':k.endsWith('_time')?'time':k==='fee'||k==='monthly_target'?'number':k==='phone'||k==='guardian'?'tel':'text'} min={k==='fee'?0:k==='monthly_target'?1:undefined} max={k==='monthly_target'?31:undefined} step={k==='fee'?'0.01':k==='monthly_target'?1:undefined} value={v} lang={['day','joined'].includes(k)?'en-US':undefined} onChange={e=>update(e.target.value)}/>}</label>})}<p role="status">{t(msg)}</p><div className="controls"><button disabled={busy}>{t('Save')}</button><button type="button" className="outline" onClick={()=>setEditor(null)}>{t('Cancel')}</button></div></form></div>}
+{editor&&<div className="overlay"><form className="modal" onSubmit={e=>{e.preventDefault();const r={...editor.row};if(editor.table==='students'&&!r.subjects?.length){setMsg('Select');return}if(editor.table==='students'){for(const k of ['phone','institution','level','guardian','fee','monthly_target','joined','notes'])if(r[k]==='')r[k]=null;if(!r.status)r.status='active'}void mutate(editor.table,r)}}><h2>{t(editor.row.id?'Edit':'Add student')}</h2>{studentFields.map(k=>{const v=editor.row[k]??'';const update=(value:any)=>setEditor(old=>old?{...old,row:{...old.row,[k]:value}}:null);const opts:Record<string,string[]>={level:classOptions,status:['active','inactive'],};return <label key={k}>{t(formFieldLabels[k]||k)}{k==='subjects'?<div className="controls">{['Physics','Chemistry','Mathematics'].map(s=><label key={s}><input type="checkbox" checked={Array.isArray(v)&&v.includes(s)} onChange={e=>update(e.target.checked?[...(v||[]),s]:(v||[]).filter((x:string)=>x!==s))}/>{t(s)}</label>)}</div>:opts[k]?<select value={v} onChange={e=>update(e.target.value)}><option value="">{t('Select')}</option>{[...opts[k],...(v&&!opts[k].includes(v)?[v]:[])].map(s=><option key={s} value={s}>{t(s)}</option>)}</select>:k==='notes'?<textarea value={v} onChange={e=>update(e.target.value)}/>:<input required={k==='name'} type={k==='joined'?'date':k==='fee'||k==='monthly_target'?'number':k==='phone'||k==='guardian'?'tel':'text'} min={k==='fee'?0:k==='monthly_target'?1:undefined} max={k==='monthly_target'?31:undefined} step={k==='fee'?'0.01':k==='monthly_target'?1:undefined} value={v} lang={k==='joined'?'en-US':undefined} onChange={e=>update(e.target.value)}/>}</label>})}<p role="status">{t(msg)}</p><div className="controls"><button disabled={busy}>{t('Save')}</button><button type="button" className="outline" onClick={()=>setEditor(null)}>{t('Cancel')}</button></div></form></div>}
 {detail&&<div className="overlay"><div className="modal"><h2>{detail.name}</h2>{studentFields.map(k=><p key={k}><strong>{t(formFieldLabels[k]||k)}:</strong> {k==='joined'?formatDate(detail[k]):Array.isArray(detail[k])?detail[k].map(t).join(', '):t(String(detail[k]??''))}</p>)}{attendanceReport(data.attendance.filter(a=>a.student_id===detail.id))}<h3>{t('Attendance')}</h3>{data.attendance.filter(a=>a.student_id===detail.id).map(a=><p key={a.id}>{formatDate(a.day)} · {t(a.status)}</p>)}<h3>{t('History')}</h3>{data.activity_logs.filter(a=>!a.trashed_at&&(a.record_id===detail.id||a.current?.student_id===detail.id||a.previous?.student_id===detail.id)).map(a=><p key={a.id}>{t(a.action)} · {t(a.entity)} · {new Date(a.created_at).toLocaleString('en-US',{timeZone:'Asia/Dhaka'})}</p>)}<button onClick={()=>setDetail(null)}>{t('Cancel')}</button></div></div>}
 </main></div>}
 createRoot(document.getElementById('root')!).render(<App/>);
